@@ -111,7 +111,7 @@ function readFloat(index) {
 /** Deterministic background-tree thinning for --light: keeps all courtyard, approach and gate trees. */
 function pruneBackgroundTrees() {
   const strideByPrefix = [
-    ['tree-horizon-', 4],
+    ['tree-horizon-', 5],
     ['tree-sivaganga-park-', 3],
     ['tree-ditch-', 3],
     ['tree-moat-w-', 3],
@@ -157,39 +157,66 @@ function pruneBackgroundTrees() {
   console.log(`light: thinned ${removed} distant background tree nodes (${nextNodes.length} nodes kept)`);
 }
 
-/** Simplification policy per mesh name for --light: preserves murals, floors, sanctum lingam, and close details. */
-function simplifyPolicy(meshName) {
-  if (/mural|ceiling|tree|ground|path|floor|slab|water|lingam-shaft|lingam-yoni|lingam-pedestal|sign|plaque/.test(meshName)) {
+/** Simplification policy per mesh & material for --light.
+ * Protects everything within ~15 m of walking routes and tour stops (entrance/fort, sanctum, Nandi pavilion,
+ * hall interiors & pillars, cloister, guardians, passage figures, shrine doorways, murals, lamps, grilles).
+ * Simplifies mainly high tower tiers, upper gopuram/shrine roofs (height-locked above doorway level), and dense tufts. */
+function simplifyPolicy(meshName, matName) {
+  // 100% untouched: entrance/fort, sanctum, Nandi pavilion, hall & porch interiors/pillars/lamps, cloister,
+  // close figures/guardians/small shrines, murals, ceilings, floors, grounds, trees, grilles, doors.
+  if (
+    /mural|ceiling|tree|ground|path|floor|slab|water|sign|plaque|lingam|sanctum|nandi-mandapa|mahamandapa-interior|mahamandapa-pillars|mahamandapa-aisle-pillar|mahamandapa-lamps|ardhamandapa-interior|ardhamandapa-pillars|ardhamandapa-lamps|porch-|maratha-entrance|fort-wall|moat-walls|forecourt-walls|gate-fences|keralantakan-fort-join|rajarajan-dvarapalas|rajarajan-small-shrines|lower-passage-figures|cloister-|varahi-shrine|karuvurar-shrine|court-fixtures|flagpole|vimana-opening-bars/.test(
+      meshName,
+    ) ||
+    /mural|ceiling|floor|joint|linga-stone|gate-wood|gilded|lamp|cloth|painted|whitewash/.test(matName)
+  ) {
     return null;
   }
-  // High tower ornament (20-60 m up)
-  if (/vimana-tower-shrines|vimana-crown|vimana-capstone-nandis|vimana-niches-upper/.test(meshName)) {
-    return { ratio: 0.22, error: 0.15, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  // High tower tiers (14-60 m up in the air): never seen close up
+  if (/vimana-tower-shrines|vimana-crown|vimana-capstone-nandis|vimana-niches-upper|vimana-tower$/.test(meshName)) {
+    return { ratio: 0.14, error: 0.22, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
   }
-  // Multi-tiered exterior gopurams and courtyard shrines
-  if (/gopuram|subrahmanya|amman|ganesha|chandikeshvara|dakshinamurti|nataraja-mandapa/.test(meshName)) {
-    return { ratio: 0.26, error: 0.10, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  // Gopurams: keep lower granite portal, doors and iron grilles untouched; simplify upper stucco/stone above 6.5-7 m
+  if (/gopuram/.test(meshName)) {
+    if (/stucco/.test(matName)) {
+      return { ratio: 0.18, error: 0.12, flags: ['ErrorAbsolute', 'Prune', 'Permissive'], lockBelowY: 6.5 };
+    }
+    if (/gate-stone/.test(matName)) {
+      return { ratio: 0.45, error: 0.03, flags: ['ErrorAbsolute'], lockBelowY: 7.0 };
+    }
+    return null;
   }
-  // Dense carved reliefs, lawn tufts, and smooth statues
-  if (/lawn-kerbs|vimana-niches-lower/.test(meshName)) {
-    return { ratio: 0.28, error: 0.06, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  // Multi-tiered courtyard shrines: lock doorway, porch capitals & roof parapet (< 7.2 m), simplify upper tower only
+  if (/subrahmanya|amman|ganesha|chandikeshvara|dakshinamurti|nataraja-mandapa/.test(meshName)) {
+    if (/granite-dark|granite-base/.test(matName)) return null;
+    return { ratio: 0.20, error: 0.09, flags: ['ErrorAbsolute', 'Permissive'], lockBelowY: 7.2 };
   }
-  if (/karana-panels|lower-passage-figures/.test(meshName)) {
-    return { ratio: 0.28, error: 0.04, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  // Exterior vimana walls & lower niches (5-20 m): lock lower base (< 7 m), never prune
+  if (/vimana-walls/.test(meshName)) {
+    return { ratio: 0.22, error: 0.08, flags: ['ErrorAbsolute', 'Permissive'], lockBelowY: 7.0 };
   }
+  if (/vimana-niches-lower/.test(meshName)) {
+    return { ratio: 0.24, error: 0.05, flags: ['ErrorAbsolute', 'Permissive'] };
+  }
+  // Distant outer enclosure wall (cloister interiors are separate untouched cloister-* meshes)
+  if (/enclosure-wall/.test(meshName)) {
+    return { ratio: 0.35, error: 0.08, flags: ['ErrorAbsolute', 'Permissive'] };
+  }
+  // Dense lawn grass tufts
+  if (/lawn-kerbs/.test(meshName)) {
+    return { ratio: 0.28, error: 0.05, flags: ['ErrorAbsolute', 'Prune'] };
+  }
+  // Dance gallery reliefs: strict 18 mm error, no Prune, no Permissive so faces and straight frames stay crisp
+  if (/karana-panels/.test(meshName)) {
+    return { ratio: 0.42, error: 0.018, flags: ['ErrorAbsolute'] };
+  }
+  // Smooth monolithic Nandi statue: strict 12 mm error, no Prune, no Permissive
   if (/^nandi$/.test(meshName)) {
-    return { ratio: 0.25, error: 0.02, flags: ['ErrorAbsolute'] };
+    return { ratio: 0.35, error: 0.012, flags: ['ErrorAbsolute'] };
   }
-  // Close hero guardians and flagpole
-  if (/guardians|dvarapalas|flagpole/.test(meshName)) {
-    return { ratio: 0.36, error: 0.025, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
-  }
-  // Interior halls: gentler error so columns, moldings and ceiling beams stay crisp
-  if (/mahamandapa-interior|ardhamandapa-interior/.test(meshName)) {
-    return { ratio: 0.42, error: 0.035, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
-  }
-  // Remaining structural walls, bases, pillars, cloisters, porch, entrances
-  return { ratio: 0.36, error: 0.06, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  // Remaining exterior masonry walls (main-base, mahamandapa-walls, ardhamandapa-walls, enclosure-wall):
+  // strict error without Prune or Permissive so straight edges stay straight.
+  return { ratio: 0.45, error: 0.03, flags: ['ErrorAbsolute'] };
 }
 
 /** Resizes and re-encodes WebP images for --light using Python Pillow (keeps murals detailed, shrinks tiles/ARM/atlas). */
@@ -206,23 +233,23 @@ function resizeImagesForLight() {
       writeFileSync(src, bytes);
       const name = img.name ?? '';
       let maxDim = 512;
-      let quality = 76;
+      let quality = 74;
       let normalize = false;
       if (/^mural-wall-/.test(name)) {
         maxDim = 2048;
-        quality = 78;
+        quality = 74;
       } else if (/^mural-/.test(name)) {
         maxDim = 1024;
-        quality = 78;
+        quality = 74;
       } else if (name === 'ceiling' || name === 'tree-atlas') {
         maxDim = 1024;
-        quality = name === 'tree-atlas' ? 76 : 75;
+        quality = 72;
       } else if (/-arm$/.test(name)) {
         maxDim = 256;
-        quality = 80;
+        quality = 78;
       } else if (/-normal$/.test(name)) {
         maxDim = 512;
-        quality = 80;
+        quality = 78;
         normalize = true;
       }
       return { name, src, dst, maxDim, quality, normalize };
@@ -309,15 +336,16 @@ for (const mesh of json.meshes) {
       mat?.emissiveTexture
     );
     const hasSurface = !!mat?.extras?.surface;
-    const isMural = /^mural|^tree$/.test(mat?.name ?? '');
+    const matName = mat?.name ?? '';
+    const isMural = /^mural|^tree$/.test(matName);
     const attrs = { ...p.attributes };
     if (isLight) {
       if (!hasTex) delete attrs.TEXCOORD_0;
       if (!hasSurface) delete attrs.TEXCOORD_1;
     }
-    const key = isLight ? `${mesh.name}:${p.indices}:${JSON.stringify(attrs)}` : `${p.indices}:${JSON.stringify(attrs)}`;
+    const key = isLight ? `${mesh.name}:${matName}:${p.indices}:${JSON.stringify(attrs)}` : `${p.indices}:${JSON.stringify(attrs)}`;
     p.key = key;
-    if (!groups.has(key)) groups.set(key, { meshName: mesh.name, isMural, indices: p.indices, attributes: attrs });
+    if (!groups.has(key)) groups.set(key, { meshName: mesh.name, matName, isMural, indices: p.indices, attributes: attrs });
   }
 }
 // Each group gets accessors of its own, since two groups that share one need not end up in the same vertex order.
@@ -334,11 +362,33 @@ for (const p of groups.values()) {
   totalOrigTris += origTris;
 
   if (isLight && origTris > 300) {
-    const policy = simplifyPolicy(p.meshName);
+    const policy = simplifyPolicy(p.meshName, p.matName);
     if (policy) {
       const positions = readFloat(p.attributes.POSITION);
       const target = Math.max(12, Math.floor(origTris * policy.ratio) * 3);
-      const [simplified] = MeshoptSimplifier.simplify(indices, positions, 3, target, policy.error, policy.flags);
+      let simplified;
+      if (policy.lockBelowY !== undefined) {
+        const vCount = positions.length / 3;
+        const lock = new Uint8Array(vCount);
+        for (let v = 0; v < vCount; v++) {
+          if (positions[v * 3 + 1] < policy.lockBelowY) lock[v] = 1;
+        }
+        const dummy = new Float32Array(vCount);
+        [simplified] = MeshoptSimplifier.simplifyWithAttributes(
+          indices,
+          positions,
+          3,
+          dummy,
+          1,
+          [0],
+          lock,
+          target,
+          policy.error,
+          policy.flags,
+        );
+      } else {
+        [simplified] = MeshoptSimplifier.simplify(indices, positions, 3, target, policy.error, policy.flags);
+      }
       if (simplified.length >= 12) indices = simplified;
     }
   }
@@ -364,13 +414,13 @@ for (const p of groups.values()) {
       a.normalized = true;
       delete a.min;
       delete a.max;
-      a.bufferView = packed(MeshoptEncoder.encodeFilterOct(four, unique, 4, isLight ? 7 : 8), unique, 4, 'ATTRIBUTES', 'OCTAHEDRAL', 34962);
+      a.bufferView = packed(MeshoptEncoder.encodeFilterOct(four, unique, 4, isLight ? 6 : 8), unique, 4, 'ATTRIBUTES', 'OCTAHEDRAL', 34962);
     } else {
       a.componentType = 5126;
       delete a.normalized;
       // Floats on a fixed binary grid, stored as the filter's (exponent, 24-bit integer):
       // full: positions 1/512 m, texture places 1/2048, stain marks 1/256 m.
-      // light: positions 1/256 m (~4 mm), texture places 1/256 (1/2048 on murals/trees), stain marks 1/128 m.
+      // light: positions 1/256 m (~4 mm), repeating tile UVs 1/128 (1/2048 on murals/trees), stain marks 1/128 m.
       const power = isLight
         ? name === 'TEXCOORD_1'
           ? 7
@@ -378,7 +428,7 @@ for (const p of groups.values()) {
             ? 8
             : p.isMural
               ? 11
-              : 8
+              : 7
         : name === 'TEXCOORD_1'
           ? 8
           : name === 'POSITION'
