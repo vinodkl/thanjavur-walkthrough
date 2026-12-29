@@ -5,8 +5,10 @@ import {
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import type { CollisionWorld } from './collision.ts';
 import { createLamps } from './lamps.ts';
+import { QUALITY } from './quality.ts';
 
-const MAX_PIXEL_RATIO = 1.75;
+const MAX_PIXEL_RATIO = QUALITY === 'light' ? 1.5 : 1.75;
+const SHADOW_MAP_SIZE = QUALITY === 'light' ? 2048 : 4096;
 const SHADOW_HALF = 45; // metres either side of the visitor covered by the shadow map
 const SHADOW_STEP = 8; // the shadow map is redrawn only when the visitor crosses one of these cells
 // Early morning: low in the east (+X), slightly south (+Z), about 16 degrees up.
@@ -46,7 +48,7 @@ export function createEnvironment(scene: Scene, temple: Object3D, renderer: WebG
 
   const sun = new DirectionalLight('#ffe8d2', 3.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
   sun.shadow.radius = 2;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.05;

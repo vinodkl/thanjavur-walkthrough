@@ -134,3 +134,98 @@ button:hover { border-color: var(--lamp); }
 
 @media (max-width: 800px) { #map { width: 150px; bottom: 76px; } }
 @media (max-width: 520px) { #speed { bottom: 250px; } }
+
+/* ---- Touch ---- Everything below needs <html class="touch">, so that a laptop is laid out as before. */
+html:not(.touch) .for-touch { display: none !important; }
+html.touch .for-mouse { display: none !important; }
+
+html.touch {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html.touch body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.touch button, html.touch input, html.touch label { touch-action: manipulation; }
+html.touch button { min-width: 44px; min-height: 44px; }
+
+html.touch .screen { padding: calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l)); }
+html.touch .card { max-height: calc(100dvh - 24px - var(--safe-t) - var(--safe-b)); overflow-y: auto; touch-action: pan-y; padding: 22px 24px; }
+html.touch .card dl { margin: 14px 0 16px; }
+
+#stick {
+  position: fixed; z-index: 5; width: 124px; height: 124px; border-radius: 50%; touch-action: none;
+  left: calc(14px + var(--safe-l, 0px)); bottom: calc(14px + var(--safe-b, 0px));
+  background: rgba(34, 27, 21, 0.45); border: 1px solid var(--line);
+}
+#stick span {
+  position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  background: rgba(244, 234, 217, 0.75); box-shadow: 0 2px 10px rgba(0,0,0,.4); pointer-events: none;
+}
+#stick.held { border-color: var(--lamp); }
+
+html.touch #tour { bottom: calc(14px + var(--safe-b)); gap: 8px; }
+html.touch #stop-title { min-width: 120px; max-width: 200px; line-height: 1.2; }
+html.touch #play { min-width: 96px; white-space: nowrap; }
+html.touch #speed {
+  left: auto; transform: none; right: calc(10px + var(--safe-r)); bottom: calc(84px + var(--safe-b)); gap: 4px; padding: 4px;
+}
+html.touch .speed-label { display: none; }
+html.touch #corner { top: calc(10px + var(--safe-t)); right: calc(10px + var(--safe-r)); }
+html.touch #map { left: calc(10px + var(--safe-l)); top: calc(62px + var(--safe-t)); bottom: auto; width: 150px; padding: 5px; }
+html.touch #hint {
+  left: auto; right: calc(10px + var(--safe-r)); top: calc(62px + var(--safe-t)); padding-right: 46px;
+  max-width: min(300px, calc(100vw - 180px));
+}
+html.touch #hint dl { grid-template-columns: 1fr; gap: 0; }
+html.touch #hint dd { margin-bottom: 4px; }
+html.touch #hint-close { top: 0; right: 0; }
+
+html.touch .marker { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+html.touch .marker::after { inset: 15px; }
+html.touch .marker.distant::after { inset: 17px; }
+
+html.touch #settings {
+  top: calc(62px + var(--safe-t)); right: calc(10px + var(--safe-r));
+  max-height: calc(100dvh - 76px - var(--safe-t) - var(--safe-b)); overflow-y: auto; touch-action: pan-y;
+}
+html.touch #settings input[type="range"] { height: 44px; }
+html.touch #settings label.check { align-items: center; min-height: 44px; }
+html.touch #settings input[type="checkbox"] { width: 22px; height: 22px; }
+html.touch .panel-scroll { min-height: 0; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+html.touch #panel-close, html.touch #credits-close { top: 6px; right: 6px; z-index: 1; }
+html.touch #panel a, html.touch #credits a { padding: 8px 0; } /* a taller target that does not move the text */
+
+/* Phones: a narrow or a short screen. */
+@media (max-width: 600px), (max-height: 500px) {
+  html.touch #map { width: 128px; pointer-events: none; } /* too small to tap a stop on: it only shows where you are */
+  html.touch #map .stop circle { stroke-width: 1; }
+}
+/* Phones and tablets: story and credits rise from the bottom. */
+@media (max-width: 1100px), (max-height: 500px) {
+  html.touch #panel, html.touch #credits {
+    top: auto; bottom: 0; left: 0; right: 0; margin: 0 auto; width: min(560px, 100%);
+    max-height: min(72dvh, calc(100dvh - 60px - var(--safe-t)));
+    border-radius: 16px 16px 0 0; border-bottom: 0;
+    padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
+  }
+  html.touch .panel-scroll { padding: 18px 20px 24px; }
+}
+/* Upright phones: the joystick and speed sit above the tour bar. */
+@media (max-width: 600px) {
+  html.touch #tour { width: calc(100% - 20px - var(--safe-l) - var(--safe-r)); justify-content: space-between; gap: 4px; }
+  html.touch #stop-title { flex: 1; min-width: 0; font-size: 14px; }
+  html.touch #stick { bottom: calc(84px + var(--safe-b)); }
+}
+/* Sideways phones: little height. */
+@media (max-height: 500px) {
+  html.touch #panel, html.touch #credits { max-height: calc(100dvh - 62px - var(--safe-t)); }
+  html.touch .card h1 { font-size: 20px; }
+  html.touch .card .lede { margin-bottom: 0; }
+  html.touch .card dl { margin: 8px 0 10px; grid-template-columns: auto 1fr auto 1fr; gap: 2px 14px; }
+  html.touch .card { width: min(640px, 100%); padding: 16px 22px; }
+  html.touch #hint { max-width: 230px; }
+}
+html.touch #speed button { min-width: 44px; }

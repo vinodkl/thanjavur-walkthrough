@@ -14,6 +14,7 @@ import { createMarkers } from './markers.ts';
 import { createMinimap } from './minimap.ts';
 import { createPanel } from './panel.ts';
 import { bindSettings, loadSettings } from './settings.ts';
+import { createJoystick, keepAudioInStep, tapWithOtherFingers, watchForTouch } from './touch.ts';
 import type { Stop } from './tourData.ts';
 import { FOV, Walker, type Pose } from './walker.ts';
 
@@ -73,6 +74,8 @@ function showError(error: unknown): void {
 
 async function main(): Promise<void> {
   const canvas = $<HTMLCanvasElement>('view');
+  keepAudioInStep(); // before any sound is made
+  tapWithOtherFingers();
   const settings = loadSettings();
   const { stepSpeed } = bindSettings(settings);
 
@@ -98,6 +101,9 @@ async function main(): Promise<void> {
   const sound = createSound($<HTMLButtonElement>('sound-toggle'), $<HTMLInputElement>('set-volume'));
   const detectFloor = createFloorDetector(temple);
   const hint = createHint();
+  watchForTouch(() => hint.useTouchWords());
+  const stick = createJoystick($('stick'));
+  let steering = false; // the walk now under way comes from the joystick
 
   const pose = (place: { position: Stop['position']; lookAt: Stop['lookAt'] }): Pose => ({
     feet: new Vector3(...blenderToThree(place.position)),
@@ -272,6 +278,7 @@ async function main(): Promise<void> {
       raycaster.setFromCamera(new Vector2((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2), camera);
       const target = collision.groundAt(raycaster.ray.origin, raycaster.ray.direction, 60);
       if (!target) return;
+      steering = false;
       hint.dismiss();
       pause();
       walker.strollTo(target);
@@ -295,9 +302,27 @@ async function main(): Promise<void> {
   let strode = 0;
   let stepCooldown = 0;
   let walkSpeed = 1.6;
+  /** The joystick is a stroll to a point just ahead of the thumb; the nearer the point, the gentler the pace. */
+  const steer = () => {
+    const push = started ? stick.push : null;
+    if (!push) return;
+    hint.dismiss();
+    pause();
+    steering = true;
+    const sin = Math.sin(walker.yaw);
+    const cos = Math.cos(walker.yaw);
+    // the walker eases off over its last 0.25 m times the speed setting: aim inside that stretch
+    const ease = 0.25 * Math.max(1, settings.speed);
+    const reach = Math.max(0.06, ease * (0.1 + 0.65 * push.strength));
+    const to = walker.body.feet.clone();
+    to.x += (-sin * push.ahead + cos * push.right) * reach;
+    to.z += (-cos * push.ahead - sin * push.right) * reach;
+    walker.strollTo(to);
+  };
   const step = (dt: number) => {
     if (started && walker.keys.size > 0) hint.dismiss();
     runTour(dt);
+    steer();
     walker.update(dt);
     // a soft footfall tied to walking speed and floor type; jumps between stops are silent
     const moved = Math.hypot(walker.body.feet.x - last.x, walker.body.feet.z - last.z);
@@ -318,9 +343,22 @@ async function main(): Promise<void> {
     environment.update(camera, collision, dt, settings.reducedMotion);
     markers.update(camera, collision, dt);
     minimap.update(walker.body.feet, walker.yaw, current);
-    ring.visible = walker.target3 !== null;
+    if (!walker.target3) steering = false;
+    ring.visible = walker.target3 !== null && !steering;
     if (walker.target3) ring.position.copy(walker.target3).y += 0.02;
   };
+
+  // A phone may take the graphics memory back at any time: say so instead of leaving a frozen picture.
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    pause();
+    stick.release();
+    renderer.setAnimationLoop(null);
+    $('start').hidden = true;
+    $('hud').hidden = true;
+    $('lost').hidden = false;
+  });
+  $('reload').addEventListener('click', () => location.reload());
 
   step(0);
   await environment.prepare(camera);

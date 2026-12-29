@@ -1,20 +1,32 @@
-// EXT_meshopt_compression for a .glb. Only vertex and index data are rewritten: names, extras, shared meshes,
+// EXT_meshopt_compression for a .glb. Default mode rewrites only vertex and index data: names, extras, shared meshes,
 // materials and images are carried over as they are.
-import { readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
-
 // --decode IN OUT writes a plain copy of a compressed file (normals stay bytes), for tools that read the geometry.
-const decode = process.argv[2] === '--decode';
-if (decode) process.argv.splice(2, 1);
-const input = process.argv[2] ?? fileURLToPath(new URL('../public/models/temple.glb', import.meta.url));
-const output = process.argv[3] ?? input;
+// --light [IN] [OUT] builds a mobile-friendly variant (default: temple.glb -> temple-light.glb) with smaller textures,
+// simplified far/ornate geometry, and fewer distant background trees.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+
+const defaultFull = fileURLToPath(new URL('../public/models/temple.glb', import.meta.url));
+const defaultLight = fileURLToPath(new URL('../public/models/temple-light.glb', import.meta.url));
+
+const mode = process.argv[2] === '--decode' ? 'decode' : process.argv[2] === '--light' ? 'light' : 'compress';
+if (mode !== 'compress') process.argv.splice(2, 1);
+const input = process.argv[2] ?? defaultFull;
+const output = process.argv[3] ?? (mode === 'light' ? defaultLight : input);
+if (mode === 'light' && resolve(output) === resolve(defaultFull)) {
+  throw new Error('Refusing to overwrite temple.glb in --light mode');
+}
 const EXT = 'EXT_meshopt_compression';
 
 const file = readFileSync(input);
 const jsonLength = file.readUInt32LE(12);
 const json = JSON.parse(file.subarray(20, 20 + jsonLength).toString());
-if (decode) {
+
+if (mode === 'decode') {
   await MeshoptDecoder.ready;
   const source = file.subarray(28 + jsonLength);
   const parts = [];
@@ -39,29 +51,223 @@ if (decode) {
   write(output, parts, size);
   process.exit(0);
 }
-if (json.extensionsUsed?.includes(EXT)) {
+
+const isLight = mode === 'light';
+if (!isLight && json.extensionsUsed?.includes(EXT)) {
   console.log(`${input}: already compressed`);
   process.exit(0);
 }
-const bin = file.subarray(28 + jsonLength);
+
+const rawBin = file.subarray(28 + jsonLength);
 await MeshoptEncoder.ready;
+if (isLight) {
+  await MeshoptDecoder.ready;
+  await MeshoptSimplifier.ready;
+}
 
-const SIZE = { 5121: 1, 5123: 2, 5125: 4, 5126: 4 };
+// Decode any already-meshopt-compressed bufferViews in memory so --light works on both raw and compressed inputs.
+const decodedViews = json.bufferViews.map((view) => {
+  const packed = view.extensions?.[EXT];
+  if (packed) {
+    const out = new Uint8Array(packed.count * packed.byteStride);
+    const from = rawBin.subarray(packed.byteOffset, packed.byteOffset + packed.byteLength);
+    MeshoptDecoder.decodeGltfBuffer(out, packed.count, packed.byteStride, from, packed.mode, packed.filter);
+    return out;
+  }
+  return rawBin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength);
+});
+
+const SIZE = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
 const COUNT = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-const ARRAY = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+const ARRAY = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 
-/** The accessor's values, tightly packed in a fresh array. */
+/** The accessor's values, tightly packed in a fresh typed array. */
 function read(index) {
   const a = originals[index];
   if (a.sparse) throw new Error('sparse accessors are not handled');
   const view = json.bufferViews[a.bufferView];
+  const raw = decodedViews[a.bufferView];
   const element = SIZE[a.componentType] * COUNT[a.type];
   const stride = view.byteStride ?? element;
-  const start = (view.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const start = a.byteOffset ?? 0;
   const bytes = new Uint8Array(a.count * element);
-  for (let i = 0; i < a.count; i++) bytes.set(bin.subarray(start + i * stride, start + i * stride + element), i * element);
+  for (let i = 0; i < a.count; i++) bytes.set(raw.subarray(start + i * stride, start + i * stride + element), i * element);
   return new ARRAY[a.componentType](bytes.buffer);
 }
+
+/** Reads an attribute accessor as Float32Array (converting normalized Int8 normals back to [-1, 1]). */
+function readFloat(index) {
+  const a = originals[index];
+  const values = read(index);
+  if (a.componentType === 5126) return values;
+  if (a.componentType === 5120 && a.normalized) {
+    const out = new Float32Array(values.length);
+    for (let i = 0; i < values.length; i++) out[i] = Math.max(-1, values[i] / 127);
+    return out;
+  }
+  throw new Error(`accessor ${index}: unsupported componentType ${a.componentType}`);
+}
+
+/** Deterministic background-tree thinning for --light: keeps all courtyard, approach and gate trees. */
+function pruneBackgroundTrees() {
+  const strideByPrefix = [
+    ['tree-horizon-', 4],
+    ['tree-sivaganga-park-', 3],
+    ['tree-ditch-', 3],
+    ['tree-moat-w-', 3],
+    ['tree-canal-bush-', 3],
+    ['tree-statue-park-', 3],
+    ['tree-strip-south-scrub-', 3],
+    ['tree-hedge-', 2],
+    ['tree-west-yard-', 2],
+    ['tree-south-palm-back-', 2],
+    ['tree-south-palm-', 2],
+    ['tree-canal-bank-trees-', 2],
+  ];
+  const seen = new Map();
+  const keep = new Array(json.nodes.length).fill(true);
+  let removed = 0;
+  for (let i = 0; i < json.nodes.length; i++) {
+    const name = json.nodes[i].name ?? '';
+    const match = strideByPrefix.find(([prefix]) => name.startsWith(prefix));
+    if (!match) continue;
+    const [prefix, stride] = match;
+    const n = seen.get(prefix) ?? 0;
+    seen.set(prefix, n + 1);
+    if (n % stride !== 0) {
+      keep[i] = false;
+      removed++;
+    }
+  }
+  if (removed === 0) return;
+  const remap = new Int32Array(json.nodes.length).fill(-1);
+  const nextNodes = [];
+  for (let i = 0; i < json.nodes.length; i++) {
+    if (!keep[i]) continue;
+    remap[i] = nextNodes.length;
+    nextNodes.push(json.nodes[i]);
+  }
+  for (const node of nextNodes) {
+    if (node.children) node.children = node.children.map((c) => remap[c]).filter((c) => c >= 0);
+  }
+  for (const scene of json.scenes ?? []) {
+    if (scene.nodes) scene.nodes = scene.nodes.map((c) => remap[c]).filter((c) => c >= 0);
+  }
+  json.nodes = nextNodes;
+  console.log(`light: thinned ${removed} distant background tree nodes (${nextNodes.length} nodes kept)`);
+}
+
+/** Simplification policy per mesh name for --light: preserves murals, floors, sanctum lingam, and close details. */
+function simplifyPolicy(meshName) {
+  if (/mural|ceiling|tree|ground|path|floor|slab|water|lingam-shaft|lingam-yoni|lingam-pedestal|sign|plaque/.test(meshName)) {
+    return null;
+  }
+  // High tower ornament (20-60 m up)
+  if (/vimana-tower-shrines|vimana-crown|vimana-capstone-nandis|vimana-niches-upper/.test(meshName)) {
+    return { ratio: 0.22, error: 0.15, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  // Multi-tiered exterior gopurams and courtyard shrines
+  if (/gopuram|subrahmanya|amman|ganesha|chandikeshvara|dakshinamurti|nataraja-mandapa/.test(meshName)) {
+    return { ratio: 0.26, error: 0.10, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  // Dense carved reliefs, lawn tufts, and smooth statues
+  if (/lawn-kerbs|vimana-niches-lower/.test(meshName)) {
+    return { ratio: 0.28, error: 0.06, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  if (/karana-panels|lower-passage-figures/.test(meshName)) {
+    return { ratio: 0.28, error: 0.04, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  if (/^nandi$/.test(meshName)) {
+    return { ratio: 0.25, error: 0.02, flags: ['ErrorAbsolute'] };
+  }
+  // Close hero guardians and flagpole
+  if (/guardians|dvarapalas|flagpole/.test(meshName)) {
+    return { ratio: 0.36, error: 0.025, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  // Interior halls: gentler error so columns, moldings and ceiling beams stay crisp
+  if (/mahamandapa-interior|ardhamandapa-interior/.test(meshName)) {
+    return { ratio: 0.42, error: 0.035, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+  }
+  // Remaining structural walls, bases, pillars, cloisters, porch, entrances
+  return { ratio: 0.36, error: 0.06, flags: ['ErrorAbsolute', 'Prune', 'Permissive'] };
+}
+
+/** Resizes and re-encodes WebP images for --light using Python Pillow (keeps murals detailed, shrinks tiles/ARM/atlas). */
+function resizeImagesForLight() {
+  const images = json.images ?? [];
+  if (images.length === 0) return [];
+  const dir = mkdtempSync(join(tmpdir(), 'temple-light-img-'));
+  try {
+    const manifest = images.map((img, i) => {
+      const view = json.bufferViews[img.bufferView];
+      const bytes = decodedViews[img.bufferView].subarray(0, view.byteLength);
+      const src = join(dir, `in_${i}.webp`);
+      const dst = join(dir, `out_${i}.webp`);
+      writeFileSync(src, bytes);
+      const name = img.name ?? '';
+      let maxDim = 512;
+      let quality = 76;
+      let normalize = false;
+      if (/^mural-wall-/.test(name)) {
+        maxDim = 2048;
+        quality = 78;
+      } else if (/^mural-/.test(name)) {
+        maxDim = 1024;
+        quality = 78;
+      } else if (name === 'ceiling' || name === 'tree-atlas') {
+        maxDim = 1024;
+        quality = name === 'tree-atlas' ? 76 : 75;
+      } else if (/-arm$/.test(name)) {
+        maxDim = 256;
+        quality = 80;
+      } else if (/-normal$/.test(name)) {
+        maxDim = 512;
+        quality = 80;
+        normalize = true;
+      }
+      return { name, src, dst, maxDim, quality, normalize };
+    });
+    writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest));
+    const py = `
+import json, math, sys
+from PIL import Image
+
+with open(sys.argv[1]) as f:
+    items = json.load(f)
+
+for item in items:
+    im = Image.open(item['src'])
+    w, h = im.size
+    m = item['maxDim']
+    if max(w, h) > m:
+        scale = m / max(w, h)
+        nw = max(4, int(round(w * scale)))
+        nh = max(4, int(round(h * scale)))
+        im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    if item['normalize']:
+        im = im.convert('RGB')
+        px = bytearray(im.tobytes())
+        for i in range(0, len(px), 3):
+            nx = px[i] / 127.5 - 1.0
+            ny = px[i + 1] / 127.5 - 1.0
+            nz = px[i + 2] / 127.5 - 1.0
+            ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+            if ln > 1e-5:
+                inv = 127.5 / ln
+                px[i] = max(0, min(255, int(round(nx * inv + 127.5))))
+                px[i + 1] = max(0, min(255, int(round(ny * inv + 127.5))))
+                px[i + 2] = max(0, min(255, int(round(nz * inv + 127.5))))
+        im = Image.frombytes('RGB', im.size, bytes(px))
+    im.save(item['dst'], 'WEBP', quality=item['quality'], method=6)
+`;
+    execFileSync('python3', ['-c', py, join(dir, 'manifest.json')], { stdio: 'inherit' });
+    return manifest.map((item) => readFileSync(item.dst));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+if (isLight) pruneBackgroundTrees();
 
 const chunks = [];
 let offset = 0;
@@ -75,25 +281,43 @@ const append = (bytes) => {
   offset += padded.length;
   return at;
 };
-function packed(data, count, stride, mode, filter, target) {
-  const encoded = MeshoptEncoder.encodeGltfBuffer(data, count, stride, mode);
+function packed(data, count, stride, modeName, filter, target) {
+  const encoded = MeshoptEncoder.encodeGltfBuffer(data, count, stride, modeName);
   views.push({
-    buffer: 1, byteOffset: rawOffset, byteLength: count * stride, target,
-    ...(mode === 'ATTRIBUTES' ? { byteStride: stride } : {}),
-    extensions: { [EXT]: { buffer: 0, byteOffset: append(encoded), byteLength: encoded.length, byteStride: stride, count, mode, filter } },
+    buffer: 1,
+    byteOffset: rawOffset,
+    byteLength: count * stride,
+    target,
+    ...(modeName === 'ATTRIBUTES' ? { byteStride: stride } : {}),
+    extensions: { [EXT]: { buffer: 0, byteOffset: append(encoded), byteLength: encoded.length, byteStride: stride, count, mode: modeName, filter } },
   });
   rawOffset += Math.ceil((count * stride) / 4) * 4;
   return views.length - 1;
 }
 
-// Primitives that share an index or vertex accessor are reordered together, once.
+// Primitives that share an index or vertex accessor are reordered (and in --light, simplified) together, once.
 const groups = new Map();
 for (const mesh of json.meshes) {
   for (const p of mesh.primitives) {
     if (p.indices === undefined || (p.mode ?? 4) !== 4 || p.targets) throw new Error(`${mesh.name}: not plain indexed triangles`);
-    const key = `${p.indices}:${JSON.stringify(p.attributes)}`;
+    const mat = json.materials?.[p.material];
+    const hasTex = !!(
+      mat?.pbrMetallicRoughness?.baseColorTexture ||
+      mat?.pbrMetallicRoughness?.metallicRoughnessTexture ||
+      mat?.normalTexture ||
+      mat?.occlusionTexture ||
+      mat?.emissiveTexture
+    );
+    const hasSurface = !!mat?.extras?.surface;
+    const isMural = /^mural|^tree$/.test(mat?.name ?? '');
+    const attrs = { ...p.attributes };
+    if (isLight) {
+      if (!hasTex) delete attrs.TEXCOORD_0;
+      if (!hasSurface) delete attrs.TEXCOORD_1;
+    }
+    const key = isLight ? `${mesh.name}:${p.indices}:${JSON.stringify(attrs)}` : `${p.indices}:${JSON.stringify(attrs)}`;
     p.key = key;
-    if (!groups.has(key)) groups.set(key, { indices: p.indices, attributes: { ...p.attributes } });
+    if (!groups.has(key)) groups.set(key, { meshName: mesh.name, isMural, indices: p.indices, attributes: attrs });
   }
 }
 // Each group gets accessors of its own, since two groups that share one need not end up in the same vertex order.
@@ -101,18 +325,36 @@ const originals = json.accessors;
 json.accessors = [];
 const fresh = (index) => json.accessors.push({ ...originals[index] }) - 1;
 
+let totalOrigTris = 0;
+let totalNewTris = 0;
+
 for (const p of groups.values()) {
-  const indices = Uint32Array.from(read(p.indices));
+  let indices = Uint32Array.from(read(p.indices));
+  const origTris = indices.length / 3;
+  totalOrigTris += origTris;
+
+  if (isLight && origTris > 300) {
+    const policy = simplifyPolicy(p.meshName);
+    if (policy) {
+      const positions = readFloat(p.attributes.POSITION);
+      const target = Math.max(12, Math.floor(origTris * policy.ratio) * 3);
+      const [simplified] = MeshoptSimplifier.simplify(indices, positions, 3, target, policy.error, policy.flags);
+      if (simplified.length >= 12) indices = simplified;
+    }
+  }
+  totalNewTris += indices.length / 3;
+
   const [remap, unique] = MeshoptEncoder.reorderMesh(indices, true, true);
   for (const [name, index] of Object.entries(p.attributes)) {
     const at = fresh(index);
     p.attributes[name] = at;
     const a = json.accessors[at];
-    if (a.componentType !== 5126) throw new Error(`${name}: expected floats`);
     const n = COUNT[a.type];
-    const source = read(index); // the original numbering
+    const source = readFloat(index); // the original numbering
     const data = new Float32Array(unique * n);
-    for (let v = 0; v < remap.length; v++) if (remap[v] !== 0xffffffff) data.set(source.subarray(v * n, v * n + n), remap[v] * n);
+    for (let v = 0; v < remap.length; v++) {
+      if (remap[v] !== 0xffffffff) data.set(source.subarray(v * n, v * n + n), remap[v] * n);
+    }
     a.count = unique;
     delete a.byteOffset;
     if (name === 'NORMAL') {
@@ -122,20 +364,44 @@ for (const p of groups.values()) {
       a.normalized = true;
       delete a.min;
       delete a.max;
-      a.bufferView = packed(MeshoptEncoder.encodeFilterOct(four, unique, 4, 8), unique, 4, 'ATTRIBUTES', 'OCTAHEDRAL', 34962);
+      a.bufferView = packed(MeshoptEncoder.encodeFilterOct(four, unique, 4, isLight ? 7 : 8), unique, 4, 'ATTRIBUTES', 'OCTAHEDRAL', 34962);
     } else {
-      // Floats on a fixed binary grid, stored as the filter's (exponent, 24-bit integer): positions to 1/512 m
-      // (under 1 mm of error), texture places to half a texel of a 1024 tile, the stain marks to 1/256 m.
-      const power = name === 'TEXCOORD_1' ? 8 : name === 'POSITION' ? 9 : 11;
+      a.componentType = 5126;
+      delete a.normalized;
+      // Floats on a fixed binary grid, stored as the filter's (exponent, 24-bit integer):
+      // full: positions 1/512 m, texture places 1/2048, stain marks 1/256 m.
+      // light: positions 1/256 m (~4 mm), texture places 1/256 (1/2048 on murals/trees), stain marks 1/128 m.
+      const power = isLight
+        ? name === 'TEXCOORD_1'
+          ? 7
+          : name === 'POSITION'
+            ? 8
+            : p.isMural
+              ? 11
+              : 8
+        : name === 'TEXCOORD_1'
+          ? 8
+          : name === 'POSITION'
+            ? 9
+            : 11;
       const words = new Int32Array(unique * n);
+      const min = name === 'POSITION' ? [Infinity, Infinity, Infinity] : null;
+      const max = name === 'POSITION' ? [-Infinity, -Infinity, -Infinity] : null;
+      const scale = 2 ** power;
       for (let i = 0; i < words.length; i++) {
-        const value = Math.round(data[i] * 2 ** power);
+        const value = Math.round(data[i] * scale);
         if (Math.abs(value) >= 2 ** 23) throw new Error(`${name}: ${data[i]} is out of range`);
         words[i] = ((-power & 0xff) << 24) | (value & 0xffffff);
+        if (min) {
+          const q = value / scale;
+          const c = i % 3;
+          if (q < min[c]) min[c] = q;
+          if (q > max[c]) max[c] = q;
+        }
       }
-      if (name === 'POSITION') {
-        a.min = a.min.map((x) => Math.round(x * 2 ** power) / 2 ** power);
-        a.max = a.max.map((x) => Math.round(x * 2 ** power) / 2 ** power);
+      if (min) {
+        a.min = min;
+        a.max = max;
       }
       a.bufferView = packed(new Uint8Array(words.buffer), unique, n * 4, 'ATTRIBUTES', 'EXPONENTIAL', 34962);
     }
@@ -158,20 +424,27 @@ for (const mesh of json.meshes) {
   for (const p of mesh.primitives) delete p.key;
 }
 
-for (const image of json.images ?? []) {
+const lightImages = isLight ? resizeImagesForLight() : null;
+for (let i = 0; i < (json.images ?? []).length; i++) {
+  const image = json.images[i];
   const view = json.bufferViews[image.bufferView];
-  const bytes = bin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength);
-  views.push({ buffer: 0, byteOffset: append(bytes), byteLength: view.byteLength });
+  const bytes = lightImages ? lightImages[i] : decodedViews[image.bufferView].subarray(0, view.byteLength);
+  views.push({ buffer: 0, byteOffset: append(bytes), byteLength: bytes.length });
   image.bufferView = views.length - 1;
 }
 if (json.animations || json.skins) throw new Error('animations and skins are not handled');
 
 json.bufferViews = views;
 json.buffers = [{ byteLength: offset }, { byteLength: rawOffset, extensions: { [EXT]: { fallback: true } } }];
-for (const key of ['extensionsUsed', 'extensionsRequired']) json[key] = [...new Set([...(json[key] ?? []), EXT, 'KHR_mesh_quantization'])];
+for (const key of ['extensionsUsed', 'extensionsRequired']) {
+  json[key] = [...new Set([...(json[key] ?? []), EXT, 'KHR_mesh_quantization'])];
+}
 
 write(output, chunks, offset);
-console.log(`${output}: ${(file.length / 1e6).toFixed(1)} MB -> ${(statSync(output).size / 1e6).toFixed(1)} MB`);
+console.log(
+  `${output}: ${(file.length / 1e6).toFixed(2)} MB -> ${(statSync(output).size / 1e6).toFixed(2)} MB` +
+    (isLight ? ` (unique tris: ${totalOrigTris} -> ${totalNewTris})` : ''),
+);
 
 function write(path, parts, size) {
   let text = Buffer.from(JSON.stringify(json));
@@ -185,6 +458,6 @@ function write(path, parts, size) {
   const binHeader = Buffer.alloc(8);
   binHeader.writeUInt32LE(size, 0);
   binHeader.writeUInt32LE(0x004e4942, 4);
-  writeFileSync(`${output}.tmp`, Buffer.concat([header, text, binHeader, ...parts]));
-  renameSync(`${output}.tmp`, output);
+  writeFileSync(`${path}.tmp`, Buffer.concat([header, text, binHeader, ...parts]));
+  renameSync(`${path}.tmp`, path);
 }

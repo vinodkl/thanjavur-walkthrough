@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Thanjavur walkthrough</title>
     <link rel="icon" href="data:," />
   </head>
@@ -15,7 +15,7 @@
       <div class="card">
         <h1>Brihadeeswarar, Thanjavur</h1>
         <p class="lede">A quiet walk, early in the morning.</p>
-        <dl>
+        <dl class="for-mouse">
           <dt>Click and drag</dt><dd>look around</dd>
           <dt>Two fingers up / down</dt><dd>walk</dd>
           <dt>Two fingers sideways</dt><dd>turn</dd>
@@ -23,6 +23,14 @@
           <dt>Pinch</dt><dd>look closer</dd>
           <dt>Glowing dots</dt><dd>read more</dd>
           <dt>[ and ] keys, or &minus; +</dt><dd>walk slower or faster</dd>
+          <dt>Tour</dt><dd>be walked round; pause any time</dd>
+        </dl>
+        <dl class="for-touch">
+          <dt>Left pad</dt><dd>walk; push further to go faster</dd>
+          <dt>Drag elsewhere</dt><dd>look around</dd>
+          <dt>Tap the ground</dt><dd>stroll there</dd>
+          <dt>Pinch</dt><dd>look closer</dd>
+          <dt>Glowing dots</dt><dd>read more</dd>
           <dt>Tour</dt><dd>be walked round; pause any time</dd>
         </dl>
         <progress id="load" max="1" value="0" aria-label="Loading"></progress>
@@ -38,7 +46,16 @@
       </div>
     </div>
 
+    <div id="lost" class="screen" role="alert" hidden>
+      <div class="card">
+        <h1>The picture was lost</h1>
+        <p>The device took back its graphics memory. Reloading brings the temple back.</p>
+        <button id="reload" class="primary">Reload</button>
+      </div>
+    </div>
+
     <div id="hud" hidden>
+      <div id="stick" class="for-touch" role="application" aria-label="Walk joystick"><span></span></div>
       <nav id="tour" aria-label="Guided tour">
         <button id="prev" aria-label="Previous stop">&#8592;</button>
         <span id="stop-title" aria-live="polite">Entrance</span>
@@ -75,7 +92,7 @@
         <label>Walk speed <input id="set-speed" type="range" min="0.5" max="2" step="0.1" /></label>
         <label>Sound volume <input id="set-volume" type="range" min="0" max="1" step="0.05" /></label>
         <label>Look sensitivity <input id="set-look" type="range" min="0.4" max="2" step="0.1" /></label>
-        <label class="check"><input id="set-invert" type="checkbox" /> Invert scroll</label>
+        <label class="check for-mouse"><input id="set-invert" type="checkbox" /> Invert scroll</label>
         <label class="check"><input id="set-motion" type="checkbox" /> Reduced motion</label>
       </form>
       <aside id="panel" hidden role="dialog" aria-labelledby="panel-title">

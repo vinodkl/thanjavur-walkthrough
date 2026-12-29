@@ -18,10 +18,15 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { CollisionWorld } from './collision.ts';
+import { QUALITY } from './quality.ts';
 import { validateTour, type Tour } from './tourData.ts';
 
 // The only asset paths the viewer knows. Replacing these files is all it takes to change the temple.
-const PATHS = { temple: 'models/temple.glb', collision: 'models/collision.glb', tour: 'data/tour.json' };
+const PATHS = {
+  temple: QUALITY === 'light' ? 'models/temple-light.glb' : 'models/temple.glb',
+  collision: 'models/collision.glb',
+  tour: 'data/tour.json',
+};
 
 async function fetchFile(path: string): Promise<Response> {
   let response: Response;
@@ -151,8 +156,8 @@ float sculptHeight(vec3 p, float pixel) {
 }
 `;
 
-const STREAK_WIDTH = 4096;
-const STREAK_HEIGHT = 128;
+const STREAK_WIDTH = QUALITY === 'light' ? 2048 : 4096;
+const STREAK_HEIGHT = QUALITY === 'light' ? 64 : 128;
 const STREAK_PERIOD = 40.96; // metres before the pattern repeats; each ledge starts at its own place in it
 const STREAK_REACH = 2.6; // the longest run, metres
 
@@ -491,7 +496,7 @@ let streakMap: DataTexture | undefined;
 function writingTexture(): Texture {
   const texture = new TextureLoader().load(new URL('./assets/inscription.jpg', import.meta.url).href);
   texture.wrapS = RepeatWrapping;
-  texture.anisotropy = 8;
+  texture.anisotropy = QUALITY === 'light' ? 4 : 8;
   return texture;
 }
 let inscriptionMap: Texture | undefined;
@@ -550,7 +555,7 @@ normal = normalize(normal - mat3(viewMatrix) * surfaceBump);`);
 
 /** Sharpens textures seen at a slant and attaches the surface shader to materials that ask for it. */
 function dressSurfaces(temple: Group, renderer: WebGLRenderer): void {
-  const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const anisotropy = Math.min(QUALITY === 'light' ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
   const done = new Set<MeshStandardMaterial>();
   temple.traverse((node) => {
     if (!(node instanceof Mesh)) return;
