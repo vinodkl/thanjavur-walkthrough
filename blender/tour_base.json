@@ -1,0 +1,232 @@
+{
+ "spawn": {
+  "position": [
+   318,
+   0.8,
+   0
+  ],
+  "lookAt": [
+   250,
+   0.5,
+   14
+  ]
+ },
+ "stops": [
+  {
+   "id": "outer-gate",
+   "title": "Outer gate",
+   "position": [
+    297,
+    1.2,
+    0
+   ],
+   "lookAt": [
+    270,
+    0.8,
+    6
+   ]
+  },
+  {
+   "id": "keralantakan",
+   "title": "Keralantakan gate",
+   "position": [
+    268,
+    0.3,
+    0
+   ],
+   "lookAt": [
+    249,
+    0,
+    13
+   ]
+  },
+  {
+   "id": "rajarajan",
+   "title": "Rajarajan gate",
+   "position": [
+    206,
+    0.3,
+    0
+   ],
+   "lookAt": [
+    177,
+    0,
+    11
+   ]
+  },
+  {
+   "id": "nandi",
+   "title": "Nandi",
+   "position": [
+    111,
+    -1.5,
+    0.45
+   ],
+   "lookAt": [
+    118,
+    0,
+    4.0
+   ]
+  },
+  {
+   "id": "mandapa",
+   "title": "Great hall",
+   "position": [
+    36,
+    0,
+    4.98
+   ],
+   "lookAt": [
+    13,
+    0,
+    7
+   ]
+  },
+  {
+   "id": "sanctum",
+   "title": "Sanctum",
+   "position": [
+    6.4,
+    0,
+    4.98
+   ],
+   "lookAt": [
+    0,
+    0,
+    7.4
+   ]
+  },
+  {
+   "id": "painted-passage",
+   "title": "Painted passage",
+   "position": [
+    5.2,
+    -8.15,
+    4.98
+   ],
+   "lookAt": [
+    -3,
+    -8.15,
+    6.6
+   ]
+  },
+  {
+   "id": "karana-gallery",
+   "title": "Dance gallery",
+   "position": [
+    5.0,
+    -8.15,
+    13.2
+   ],
+   "lookAt": [
+    1.0,
+    -7.3,
+    14.4
+   ]
+  },
+  {
+   "id": "vimana-exterior",
+   "title": "The tower",
+   "position": [
+    -16,
+    -52,
+    0
+   ],
+   "lookAt": [
+    -1,
+    0,
+    24
+   ]
+  },
+  {
+   "id": "subrahmanya",
+   "title": "Subrahmanya shrine",
+   "position": [
+    4,
+    44.8,
+    0
+   ],
+   "lookAt": [
+    -22,
+    44.8,
+    6
+   ]
+  },
+  {
+   "id": "amman",
+   "title": "Amman shrine",
+   "position": [
+    103,
+    2,
+    0.45
+   ],
+   "lookAt": [
+    103,
+    30,
+    4.5
+   ]
+  },
+  {
+   "id": "chandikeshwara",
+   "title": "Chandikeshvara shrine",
+   "position": [
+    9.45,
+    17.5,
+    0
+   ],
+   "lookAt": [
+    9.45,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "ganesha",
+   "title": "Ganesha shrine",
+   "position": [
+    -22,
+    -24.2,
+    0
+   ],
+   "lookAt": [
+    -38,
+    -24.2,
+    4
+   ]
+  },
+  {
+   "id": "varahi",
+   "title": "Varahi shrine",
+   "position": [
+    69,
+    -35,
+    0
+   ],
+   "lookAt": [
+    69,
+    -44,
+    1.6
+   ]
+  },
+  {
+   "id": "cloister",
+   "title": "Cloister",
+   "position": [
+    -12,
+    58.3,
+    0.64
+   ],
+   "lookAt": [
+    -40,
+    58.3,
+    2.2
+   ]
+  }
+ ],
+ "mapBounds": {
+  "minX": -70,
+  "maxX": 325,
+  "minY": -70,
+  "maxY": 70
+ }
+}

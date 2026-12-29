@@ -1,0 +1,108 @@
+:root {
+  --ink: #f4ead9;
+  --ink-soft: #cdbfa8;
+  --stone: rgba(34, 27, 21, 0.86);
+  --stone-solid: #241d17;
+  --line: rgba(232, 188, 124, 0.28);
+  --lamp: #e9b266;
+  color-scheme: dark;
+  font: 15px/1.5 "Iowan Old Style", Palatino, Georgia, serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: #17120e; color: var(--ink);
+}
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+#view.dragging { cursor: grabbing; }
+button, input { font: inherit; color: inherit; accent-color: var(--lamp); }
+button {
+  background: var(--stone); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer;
+}
+button:hover { border-color: var(--lamp); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+#view:focus-visible { outline-offset: -3px; outline-width: 1px; }
+
+.screen { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(20, 14, 10, 0.55); padding: 16px; }
+.card { width: min(430px, 100%); background: var(--stone-solid); border: 1px solid var(--line); border-radius: 14px; padding: 28px 32px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.card h1 { margin: 0 0 4px; font-size: 24px; font-weight: 500; }
+.lede { color: var(--ink-soft); font-style: italic; margin-top: 0; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 18px 0 22px; }
+.card dt { color: var(--lamp); }
+.card dd { margin: 0; }
+.primary { width: 100%; padding: 10px; background: #6d4a22; border-color: var(--lamp); }
+.primary:disabled { opacity: .6; cursor: default; }
+#error-message { overflow-wrap: anywhere; white-space: pre-wrap; color: #ffd2b0; }
+.hint { color: var(--ink-soft); font-size: 13px; }
+
+#markers { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.marker {
+  position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  padding: 0; border: 0; background: transparent; pointer-events: auto;
+}
+.marker::after {
+  content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #ffdca6;
+  box-shadow: 0 0 0 2px rgba(60, 35, 10, .55), 0 0 12px 6px rgba(240, 170, 80, .65);
+  animation: glow 3s ease-in-out infinite;
+}
+.marker:hover::after, .marker:focus-visible::after { inset: 11px; }
+/* Far-off markers are quieter, but keep an 8 px dot and the full-size click target. */
+.marker.distant::after { inset: 16px; box-shadow: 0 0 0 1px rgba(60, 35, 10, .7), 0 0 7px 3px rgba(240, 170, 80, .5); }
+.marker.distant:hover::after, .marker.distant:focus-visible::after { inset: 13px; }
+.marker span {
+  position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); white-space: nowrap;
+  background: var(--stone); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px;
+  font-size: 13px; opacity: 0; pointer-events: none;
+}
+.marker:hover span, .marker:focus-visible span { opacity: 1; }
+@keyframes glow { 50% { opacity: .65; } }
+.reduced-motion .marker::after { animation: none; }
+
+#fade { position: fixed; inset: 0; background: #140f0b; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 4; }
+#fade.on { opacity: 1; }
+.reduced-motion #fade { transition: none; }
+
+#tour {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 12px; background: var(--stone); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px;
+}
+#stop-title { min-width: 190px; text-align: center; }
+#map { position: fixed; left: 18px; bottom: 18px; z-index: 5; width: 220px; background: var(--stone); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+#map svg { display: block; width: 100%; height: auto; max-height: 220px; }
+#map .foot { fill: rgba(205, 191, 168, .22); stroke: rgba(244, 234, 217, .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#map .stop { cursor: pointer; outline: none; }
+#map .stop circle { fill: var(--stone-solid); stroke: var(--lamp); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#map .stop:hover circle, #map .stop:focus-visible circle, #map .stop.current circle { fill: var(--lamp); }
+#map .stop:focus-visible circle { stroke: #fff; stroke-width: 2.5; }
+#map .you { fill: #fff3dd; stroke: #5a3514; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+#map .north { fill: var(--ink-soft); }
+
+#settings-toggle { position: fixed; top: 16px; right: 16px; z-index: 5; }
+#settings {
+  position: fixed; top: 58px; right: 16px; z-index: 7; display: grid; gap: 10px; width: 250px;
+  background: var(--stone-solid); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+}
+#settings label { display: grid; gap: 2px; }
+#settings label.check { display: flex; gap: 8px; align-items: center; }
+
+#panel {
+  position: fixed; top: 58px; right: 16px; bottom: 16px; z-index: 6; width: min(380px, calc(100% - 32px));
+  background: var(--stone-solid); border: 1px solid var(--line); border-radius: 14px;
+  display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(0,0,0,.4);
+}
+.panel-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px; }
+#panel-close { position: absolute; top: 10px; right: 10px; padding: 2px 10px; }
+#panel h2 { font-weight: 500; font-size: 21px; margin: 10px 0 4px; }
+#panel h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 20px 0 6px; }
+#panel ul { margin: 0; padding-left: 18px; overflow-wrap: anywhere; }
+#panel a { color: var(--lamp); }
+.badge { display: inline-block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 4px; padding: 1px 8px; }
+.badge[data-status="documented"] { color: #b9d6a3; }
+.badge[data-status="debated"] { color: #f0c36e; }
+.badge[data-status="legend"] { color: #d9b4e0; }
+.note { color: var(--ink-soft); font-size: 13px; border-left: 2px solid var(--line); padding-left: 10px; }
+
+@media (max-width: 800px) { #map { width: 150px; bottom: 76px; } }

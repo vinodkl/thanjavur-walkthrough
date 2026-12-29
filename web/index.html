@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Thanjavur walkthrough</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" aria-label="Temple view. Drag to look, swipe to walk."></canvas>
+    <div id="markers"></div>
+    <div id="fade"></div>
+
+    <div id="start" class="screen">
+      <div class="card">
+        <h1>Brihadeeswarar, Thanjavur</h1>
+        <p class="lede">A quiet walk, early in the morning.</p>
+        <dl>
+          <dt>Click and drag</dt><dd>look around</dd>
+          <dt>Two fingers up / down</dt><dd>walk</dd>
+          <dt>Two fingers sideways</dt><dd>turn</dd>
+          <dt>Click the ground</dt><dd>stroll there</dd>
+          <dt>Pinch</dt><dd>look closer</dd>
+          <dt>Glowing dots</dt><dd>read more</dd>
+        </dl>
+        <button id="begin" class="primary" disabled>Loading&hellip;</button>
+      </div>
+    </div>
+
+    <div id="error" class="screen" role="alert" hidden>
+      <div class="card">
+        <h1>The walk could not load</h1>
+        <p id="error-message"></p>
+        <p class="hint">Check the file named above, then reload. <code>npm run fixtures</code> creates placeholder files.</p>
+      </div>
+    </div>
+
+    <div id="hud" hidden>
+      <nav id="tour" aria-label="Guided tour">
+        <button id="prev" aria-label="Previous stop">&#8592;</button>
+        <span id="stop-title" aria-live="polite">Entrance</span>
+        <button id="next" aria-label="Next stop">&#8594;</button>
+      </nav>
+      <div id="map" aria-label="Map"></div>
+      <button id="settings-toggle" aria-expanded="false" aria-controls="settings">Settings</button>
+      <form id="settings" hidden aria-label="Settings">
+        <label>Walk speed <input id="set-speed" type="range" min="0.5" max="2" step="0.1" /></label>
+        <label>Look sensitivity <input id="set-look" type="range" min="0.4" max="2" step="0.1" /></label>
+        <label class="check"><input id="set-invert" type="checkbox" /> Invert scroll</label>
+        <label class="check"><input id="set-motion" type="checkbox" /> Reduced motion</label>
+      </form>
+      <aside id="panel" hidden role="dialog" aria-labelledby="panel-title">
+        <button id="panel-close" aria-label="Close">&#10005;</button>
+        <div class="panel-scroll">
+          <span id="panel-status" class="badge"></span>
+          <h2 id="panel-title"></h2>
+          <p id="panel-summary" class="lede"></p>
+          <div id="panel-body"></div>
+          <p id="panel-confidence" class="note"></p>
+          <h3 id="panel-sources-heading">Sources</h3>
+          <ul id="panel-sources"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

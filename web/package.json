@@ -1,0 +1,31 @@
+{
+  "name": "thanjavur-walkthrough-web",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:functional": "playwright test --project=functional",
+    "test:e2e:framerate": "playwright test --project=framerate --no-deps",
+    "fixtures": "node scripts/make-fixtures.ts",
+    "test:real": "playwright test -c tests/e2e/real/playwright.config.ts --project=functional",
+    "test:real:framerate": "playwright test -c tests/e2e/real/playwright.config.ts --project=framerate",
+    "test:real:rehearse": "node tests/e2e/real/simulate.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  },
+  "private": true
+}

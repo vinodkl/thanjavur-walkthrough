@@ -1,0 +1,4101 @@
+{
+ "meta": {
+  "units": "metres",
+  "axes": "+X = temple east (the way it faces), +Y = temple north, +Z = up",
+  "origin": "centre of vimana at courtyard ground level",
+  "confidence_scale": [
+   "measured",
+   "derived",
+   "approximate"
+  ],
+  "era_values": [
+   "chola",
+   "nayaka",
+   "maratha",
+   "modern",
+   "unknown"
+  ],
+  "conventions": "measured = printed in an opened source; derived = computed or scaled from an opened plan/OSM; approximate = estimate. A 'measured' figure is as published, not independently surveyed. z values are absolute above courtyard level.",
+  "attribution": "Contains data from OpenStreetMap, (c) OpenStreetMap contributors, available under the Open Database License (ODbL)."
+ },
+ "site": {
+  "axis_rotation_ccw_from_true_east_deg": {
+   "value": 20.05,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "Temple +X points about 20 deg north of true east (azimuth ~70). Rotate whole model +20.05 deg about Z only if real-world north or sun direction matters. Side walls give 19.8-19.9, vimana-to-Nandi centreline 20.3. Checked by eye against Esri satellite imagery. Branfoot prints '18-degree deviation south from exact east': the size roughly agrees, the direction does not."
+  },
+  "azimuth_facing_deg": {
+   "value": 69.95,
+   "confidence": "derived",
+   "source": "osm"
+  },
+  "origin_lat": {
+   "value": 10.782499,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "centroid of the OSM top-of-tower square"
+  },
+  "origin_lon": {
+   "value": 79.131149,
+   "confidence": "derived",
+   "source": "osm"
+  },
+  "courtyard_level_z": {
+   "value": 0.0,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "datum by project convention; published heights are from the courtyard floor"
+  },
+  "outer_court_level_z": {
+   "value": 0.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "Source says the filled moat passage is level with the temple floor; no spot heights found"
+  },
+  "raised_platform": {
+   "x_min": {
+    "value": 72.0,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 9, scaled at 0.1793 m per plan pixel"
+   },
+   "x_max": {
+    "value": 142.5,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 9"
+   },
+   "y_min": {
+    "value": -14.0,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 9"
+   },
+   "y_max": {
+    "value": 15.6,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 9"
+   },
+   "top_z": {
+    "value": 0.45,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "about three low risers judged from the east photo; not published"
+   },
+   "era": "unknown"
+  },
+  "paving": {
+   "path_width": {
+    "value": 4.0,
+    "confidence": "approximate",
+    "source": "photo_rajarajan",
+    "note": "stone-flag axial strip judged from photos"
+   },
+   "material": {
+    "value": "brick in most of the courtyard, granite flags on the axial path, lawns along the south side and north of the mahamandapa",
+    "confidence": "approximate",
+    "source": "somasundaram1935",
+    "note": "photos; Somasundaram p.6 'well paved with brick and stone'"
+   },
+   "lawn_north": {
+    "x_min": {
+     "value": 24.8,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "x_max": {
+     "value": 82.7,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "y_min": {
+     "value": 21.5,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "y_max": {
+     "value": 42.7,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    }
+   },
+   "lawn_south": {
+    "x_min": {
+     "value": -54.0,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "x_max": {
+     "value": 173.6,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "y_min": {
+     "value": -53.5,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    },
+    "y_max": {
+     "value": -36.5,
+     "confidence": "derived",
+     "source": "osm",
+     "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+    }
+   }
+  },
+  "kuravanji_platform": {
+   "x_min": {
+    "value": 147.4,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 11"
+   },
+   "x_max": {
+    "value": 151.7,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 11"
+   },
+   "y_min": {
+    "value": -9.9,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 11"
+   },
+   "y_max": {
+    "value": -3.8,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan item 11"
+   },
+   "top_z": {
+    "value": 1.0,
+    "confidence": "approximate",
+    "source": "photo_rajarajan",
+    "note": "stone dais with 3-4 steps in photo"
+   },
+   "era": "maratha",
+   "era_note": "era inferred, not sourced"
+  }
+ },
+ "moat": {
+  "era": "unknown",
+  "width_average": {
+   "value": 15.0,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "'variable width, averaging about 15 metres'"
+  },
+  "depth": {
+   "value": 4.57,
+   "confidence": "approximate",
+   "source": "somasundaram1935",
+   "note": "15 ft printed for the larger Tanjore fort moat, not this stretch"
+  },
+  "south_canal": {
+   "y_north_bank": {
+    "value": -119.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; Grand Anaicut canal, modern water in the old moat"
+   },
+   "y_south_bank": {
+    "value": -145.5,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "water_z": {
+    "value": -4.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "visual guess"
+   }
+  },
+  "west": {
+   "x_min": {
+    "value": -195.0,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": -163.0,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   }
+  },
+  "east": {
+   "x_min": {
+    "value": 284.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "starts at fort-gate face"
+   },
+   "x_max": {
+    "value": 312.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "scrub strip between fort wall and road, judged from satellite view"
+   }
+  },
+  "causeway": {
+   "x_min": {
+    "value": 282.0,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "footway"
+   },
+   "x_max": {
+    "value": 333.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "footway reaches the road here"
+   },
+   "width": {
+    "value": 8.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "judged from satellite view"
+   },
+   "z": {
+    "value": 0.0,
+    "confidence": "approximate",
+    "source": "venkataraman1985",
+    "note": "filled level per source"
+   }
+  }
+ },
+ "fort_wall": {
+  "era": "maratha",
+  "era_note": "Branfoot: fortified by the Marathas in the 18th c.; a Chola or Nayaka core is possible",
+  "polyline_xy": {
+   "value": [
+    [
+     259.1,
+     -96.8
+    ],
+    [
+     18.4,
+     -94.6
+    ],
+    [
+     -147.2,
+     -83.8
+    ],
+    [
+     -160.0,
+     -81.0
+    ],
+    [
+     -154.9,
+     -75.0
+    ],
+    [
+     -136.8,
+     40.1
+    ],
+    [
+     -142.2,
+     84.8
+    ],
+    [
+     -131.6,
+     163.8
+    ],
+    [
+     -105.6,
+     326.8
+    ]
+   ],
+   "confidence": "derived",
+   "source": "osm",
+   "note": "simplified from OSM barrier way 457131358, bastions dropped; continues north round Sivaganga garden"
+  },
+  "east_face_polyline_xy": {
+   "value": [
+    [
+     259.1,
+     -96.8
+    ],
+    [
+     258.0,
+     -20.3
+    ],
+    [
+     281.7,
+     -19.9
+    ],
+    [
+     281.2,
+     21.8
+    ],
+    [
+     255.5,
+     22.1
+    ],
+    [
+     255.0,
+     69.9
+    ],
+    [
+     272.0,
+     70.2
+    ],
+    [
+     269.7,
+     111.0
+    ],
+    [
+     255.4,
+     111.3
+    ]
+   ],
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "height": {
+   "value": 4.57,
+   "confidence": "approximate",
+   "source": "somasundaram1935",
+   "note": "p. at text line 5538: 'fort walls of thick masonry, 15 feet high' - said of the larger Tanjore fort, not this stretch"
+  },
+  "merlon_height": {
+   "value": 1.2,
+   "confidence": "approximate",
+   "source": "asi_board",
+   "note": "photo of ASI board shows sloped merlons"
+  },
+  "thickness": {
+   "value": 3.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "includes wall walk; judged from satellite view"
+  },
+  "gap_to_enclosure_south": {
+   "value": 35.0,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "-95 to -61. Books give 15 m (Venkataraman) and 6.1 m (Balasubrahmanyam); neither fits the south side"
+  }
+ },
+ "maratha_entrance": {
+  "era": "maratha",
+  "centre_y": {
+   "value": 0.8,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "footway"
+  },
+  "x_min": {
+   "value": 272.6,
+   "confidence": "derived",
+   "source": "somasundaram1935",
+   "note": "site plan"
+  },
+  "x_max": {
+   "value": 282.6,
+   "confidence": "derived",
+   "source": "somasundaram1935",
+   "note": "site plan; OSM face at 281.7"
+  },
+  "width": {
+   "value": 17.6,
+   "confidence": "derived",
+   "source": "somasundaram1935",
+   "note": "site plan"
+  },
+  "height": {
+   "value": 8.5,
+   "confidence": "approximate",
+   "source": "photo_maratha",
+   "note": "from photo proportion"
+  },
+  "arch_width": {
+   "value": 3.8,
+   "confidence": "approximate",
+   "source": "photo_maratha",
+   "note": "photo proportion"
+  },
+  "arch_height": {
+   "value": 5.5,
+   "confidence": "approximate",
+   "source": "photo_maratha",
+   "note": "photo proportion"
+  }
+ },
+ "keralantakan_gopuram": {
+  "era": "chola",
+  "tiers": {
+   "value": 5,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "x_min": {
+   "value": 240.4,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 29.5"
+  },
+  "x_max": {
+   "value": 258.0,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 29.5"
+  },
+  "y_min": {
+   "value": -14.75,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 29.5"
+  },
+  "y_max": {
+   "value": 14.75,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 29.5"
+  },
+  "height": {
+   "value": 27.43,
+   "confidence": "measured",
+   "source": "somasundaram1935",
+   "note": "'gopura 90 feet high'; photo proportions give 27-29. OSM tag 26, Wikipedia-type sources 30"
+  },
+  "stone_base_top_z": {
+   "value": 10.0,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "cornice line, photo ratio to 29.5 m base"
+  },
+  "passage_width": {
+   "value": 4.4,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "photo ratio to 29.5 m base"
+  },
+  "passage_height": {
+   "value": 8.8,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "photo ratio"
+  },
+  "roof_length_y": {
+   "value": 12.4,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "photo ratio"
+  },
+  "finials": {
+   "value": 7,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "counted in photo"
+  },
+  "tier_heights": {
+   "value": [
+    4.6,
+    3.6,
+    3.0,
+    2.6,
+    3.63
+   ],
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "split of 17.43 m above the base; last includes barrel roof"
+  }
+ },
+ "space_between_gopurams": {
+  "x_min": {
+   "value": 185.5,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "x_max": {
+   "value": 240.4,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "clear_length": {
+   "value": 54.9,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "Books say about 100 m; both OSM and the 1935 dimensioned plan contradict that unless measured from the far side of each building"
+  },
+  "approach_path_width": {
+   "value": 5.0,
+   "confidence": "approximate",
+   "source": "photo_keralantakan",
+   "note": "photo"
+  },
+  "lane_width_west_end": {
+   "value": 22.0,
+   "confidence": "derived",
+   "source": "somasundaram1935",
+   "note": "garden strip on site plan"
+  },
+  "lane_width_east_end": {
+   "value": 19.0,
+   "confidence": "derived",
+   "source": "somasundaram1935",
+   "note": "site plan"
+  },
+  "surface_z": {
+   "value": 0.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "no level found"
+  }
+ },
+ "rajarajan_gopuram": {
+  "era": "chola",
+  "tiers": {
+   "value": 3,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "x_min": {
+   "value": 169.0,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 25.6"
+  },
+  "x_max": {
+   "value": 185.5,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 25.6"
+  },
+  "y_min": {
+   "value": -12.8,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 25.6"
+  },
+  "y_max": {
+   "value": 12.8,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; y centred on axis, OSM width 25.6"
+  },
+  "height": {
+   "value": 20.5,
+   "confidence": "approximate",
+   "source": "photo_rajarajan",
+   "note": "photo ratio to plan width, +12% for set-back ridge; OSM tag 22 is unsourced"
+  },
+  "stone_base_top_z": {
+   "value": 9.0,
+   "confidence": "approximate",
+   "source": "photo_rajarajan",
+   "note": "photo ratio"
+  },
+  "upper_body_width": {
+   "value": 20.6,
+   "confidence": "approximate",
+   "source": "photo_rajarajan",
+   "note": "photo ratio"
+  },
+  "passage_width": {
+   "value": 4.3,
+   "confidence": "approximate",
+   "source": "photo_rajarajan",
+   "note": "photo ratio"
+  },
+  "passage_height": {
+   "value": 8.5,
+   "confidence": "approximate",
+   "source": "photo_rajarajan",
+   "note": "photo ratio"
+  },
+  "tier_heights": {
+   "value": [
+    4.6,
+    3.0,
+    3.9
+   ],
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "split of 11.5 m; last includes barrel roof"
+  },
+  "finials": {
+   "value": 5,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "small_shrines": {
+   "value": 4,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "two at upapitha level, two above"
+  },
+  "dvarapala_height": {
+   "value": 5.49,
+   "confidence": "measured",
+   "source": "somasundaram1935",
+   "note": "18 ft x 8 ft monoliths, seven in the temple; two flank this gate"
+  },
+  "dvarapala_width": {
+   "value": 2.44,
+   "confidence": "measured",
+   "source": "somasundaram1935"
+  }
+ },
+ "enclosure": {
+  "era": "chola",
+  "length_ew": {
+   "value": 240.79,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "width_ns": {
+   "value": 121.92,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "1935 plan: 792 x 400 ft = 241.4 x 121.9"
+  },
+  "x_min": {
+   "value": -60.96,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "vimana at exact centre of rear square (Branfoot) so west face = -121.92/2; OSM -61.0"
+  },
+  "x_max": {
+   "value": 179.83,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "-60.96 + 240.79; OSM 181.8"
+  },
+  "y_min": {
+   "value": -60.96,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "OSM -59.3"
+  },
+  "y_max": {
+   "value": 60.96,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "OSM 61.8"
+  },
+  "wall_total_height": {
+   "value": 9.14,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "to outer coping"
+  },
+  "wall_thickness": {
+   "value": 1.5,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished; compatible with cloister depth"
+  },
+  "gate_projection_east": {
+   "value": 5.7,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "Rajarajan gopuram stands proud of the wall"
+  },
+  "side_entrances": {
+   "count": {
+    "value": 3,
+    "confidence": "measured",
+    "source": "venkataraman1985",
+    "note": "north, west, south; 'simple design' opposite the wall openings of the vimana"
+   },
+   "width": {
+    "value": 2.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "height": {
+    "value": 3.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "centres_xy": {
+    "value": [
+     [
+      0,
+      60.96
+     ],
+     [
+      -60.96,
+      0
+     ],
+     [
+      0,
+      -60.96
+     ]
+    ],
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "positions stated in words"
+   }
+  },
+  "ridge_nandis_spacing": {
+   "value": 2.4,
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo, about one per pillar bay"
+  }
+ },
+ "courtyard": {
+  "x_min": {
+   "value": -54.46,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "wall line plus 6.5 cloister"
+  },
+  "x_max": {
+   "value": 173.33,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "wall line minus 6.5"
+  },
+  "y_min": {
+   "value": -54.46,
+   "confidence": "derived",
+   "source": "osm"
+  },
+  "y_max": {
+   "value": 54.46,
+   "confidence": "derived",
+   "source": "osm"
+  },
+  "rejected_printed_length": {
+   "value": 152.4,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "DO NOT BUILD: 500 x 250 ft repeated by many books; the 1935 plan and OSM both show about 228 x 109 clear"
+  },
+  "rejected_printed_width": {
+   "value": 77.2,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "DO NOT BUILD"
+  }
+ },
+ "cloister": {
+  "era": "chola",
+  "era_note": "26 bays of the north side rebuilt 1801-02 (Maratha)",
+  "depth_including_wall": {
+   "value": 6.5,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM 5.8-7.4 on the four sides"
+  },
+  "rows_of_pillars": {
+   "value": 2,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "floor_z": {
+   "value": 0.64,
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo ratio to the 3.81 m cornice"
+  },
+  "cornice_z": {
+   "value": 3.81,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "above courtyard"
+  },
+  "inner_wall_top_z": {
+   "value": 6.1,
+   "confidence": "measured",
+   "source": "balasubrahmanyam1975",
+   "note": "6.10 + 3.00 outer parapet = 9.10, matching the 9.14 wall; so the two books agree"
+  },
+  "outer_parapet_above_roof": {
+   "value": 3.0,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "at outer edge"
+  },
+  "pillar_spacing": {
+   "value": 2.13,
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo ratio"
+  },
+  "pillar_side": {
+   "value": 0.45,
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo ratio"
+  },
+  "pillar_top_z": {
+   "value": 3.0,
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo ratio"
+  },
+  "front_row_from_edge": {
+   "value": 0.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "second_row_from_front_row": {
+   "value": 2.4,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished; leaves 2 m to back wall"
+  },
+  "upper_storey": {
+   "value": "blind upper wall seen from the court; do not model as walkable",
+   "confidence": "approximate",
+   "source": "photo_cloister",
+   "note": "photo; the north side is single-storeyed"
+  },
+  "corner_and_mid_shrines": {
+   "count": {
+    "value": 7,
+    "confidence": "measured",
+    "source": "venkataraman1985",
+    "note": "four corners plus middle of south, west, north, with small domes"
+   },
+   "side": {
+    "value": 4.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "height": {
+    "value": 9.5,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "centres_xy": {
+    "value": [
+     [
+      -57.7,
+      -57.7
+     ],
+     [
+      -57.7,
+      0
+     ],
+     [
+      -57.7,
+      57.7
+     ],
+     [
+      0,
+      57.7
+     ],
+     [
+      0,
+      -57.7
+     ],
+     [
+      176.6,
+      57.7
+     ],
+     [
+      176.6,
+      -57.7
+     ]
+    ],
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "positions stated in words, offset half the cloister depth"
+   }
+  }
+ },
+ "nandi": {
+  "era": "nayaka",
+  "era_note": "Branfoot: bull and pavilion 16th c.; the Chola Nandi is by the south cloister",
+  "height": {
+   "value": 3.66,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "length": {
+   "value": 5.94,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "width": {
+   "value": 2.59,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "centre_x": {
+   "value": 119.15,
+   "confidence": "derived",
+   "source": "osm"
+  },
+  "centre_y": {
+   "value": 0.0,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM +0.45, within its error"
+  },
+  "faces": {
+   "value": "west",
+   "confidence": "measured",
+   "source": "sivaramamurti_asi",
+   "note": "faces the sanctum"
+  },
+  "plinth_z": {
+   "value": 1.95,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "floor plus small base"
+  }
+ },
+ "nandi_mandapa": {
+  "era": "nayaka",
+  "x_min": {
+   "value": 113.0,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "x_max": {
+   "value": 125.3,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "y_min": {
+   "value": -6.15,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "y_max": {
+   "value": 6.15,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "pillars": {
+   "value": 16,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "described from old photographs"
+  },
+  "floor_z": {
+   "value": 1.95,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "platform 0.45 + plinth 1.5; standing figure used as scale"
+  },
+  "outer_roof_top_z": {
+   "value": 7.2,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale"
+  },
+  "centre_roof_top_z": {
+   "value": 8.4,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale; OSM tag 8"
+  },
+  "pillar_grid_xy_offsets": {
+   "value": [
+    -5.4,
+    -1.9,
+    1.9,
+    5.4
+   ],
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "4 x 4 grid, wider centre bay; offsets from pavilion centre on both axes"
+  },
+  "pillar_side": {
+   "value": 0.7,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "photo"
+  },
+  "distance_from_main_temple": {
+   "value": 18.0,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "'about 18 m further east'; OSM gives 39 m from the porch and 29 m from the stair foot, so not used"
+  }
+ },
+ "flagpole": {
+  "era": "maratha",
+  "era_note": "unverified; mast is metal-clad",
+  "x": {
+   "value": 108.5,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "between stair and Nandi pavilion; scale of two standing figures"
+  },
+  "y": {
+   "value": 0.0,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "on axis in photo"
+  },
+  "height": {
+   "value": 11.0,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale; Venkataraman says 'as tall as the Nandi mandapa'"
+  },
+  "base_side": {
+   "value": 2.6,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale"
+  },
+  "base_height": {
+   "value": 1.4,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale"
+  },
+  "shaft_diameter": {
+   "value": 0.4,
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "figure scale"
+  }
+ },
+ "bali_pitha": {
+  "era": "unknown",
+  "x": {
+   "value": 105.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "No source or photo opened confirms a separate altar; placed by custom west of the mast. Leave out if in doubt"
+  },
+  "y": {
+   "value": 0.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "as above"
+  },
+  "side": {
+   "value": 1.8,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "as above"
+  },
+  "height": {
+   "value": 1.5,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "as above"
+  }
+ },
+ "main_base": {
+  "era": "chola",
+  "upapitha_height": {
+   "value": 1.4,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "adhishthana_height": {
+   "value": 3.58,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "Balasubrahmanyam 3.60"
+  },
+  "interior_floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "1.40 + 3.58, stated as garbhagriha floor level. Both books also say 'almost 6.0/6.1' for the ardhamandapa: rejected, since the two side flights would need 0.34 m risers"
+  },
+  "upapitha_width": {
+   "value": 30.17,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "adhishthana_width": {
+   "value": 26.21,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "upapitha_projection_each_side": {
+   "value": 1.98,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "(30.17-26.21)/2; the printed 3.96 'all round' is both sides together"
+  },
+  "printed_length_ew": {
+   "value": 54.86,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "Printed as length of whole base. Impossible: vimana alone is 30.17. It matches the halls east of the neck (OSM 54.3), so treat as a misprint"
+  },
+  "total_length_ew": {
+   "value": 88.7,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "-15.09 to 73.6; 1935 plan scales to 90"
+  },
+  "mandapa_upapitha_half_width": {
+   "value": 14.9,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "plan shows the platform continuing at vimana width"
+  }
+ },
+ "ardhamandapa": {
+  "era": "chola",
+  "x_min": {
+   "value": 12.18,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "x_max": {
+   "value": 19.3,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "exterior_half_width": {
+   "value": 8.4,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; OSM 7.9"
+  },
+  "interior_x_min": {
+   "value": 12.7,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "interior_x_max": {
+   "value": 16.2,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "interior_y_min": {
+   "value": -6.9,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "interior_y_max": {
+   "value": 6.7,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "ceiling_z": {
+   "value": 12.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "same storey line as lower passage"
+  },
+  "pillar_count": {
+   "value": 4,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "pillar_side": {
+   "value": 0.88,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "pillar_centres_xy": {
+   "value": [
+    [
+     13.8,
+     -4.36
+    ],
+    [
+     13.8,
+     -1.41
+    ],
+    [
+     13.8,
+     1.63
+    ],
+    [
+     13.8,
+     4.52
+    ]
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "east_door_width": {
+   "value": 2.35,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "east_door_height": {
+   "value": 4.5,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "east_passage_x_max": {
+   "value": 20.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "joins mahamandapa; the plan is cut off here"
+  },
+  "roof_z": {
+   "value": 20.22,
+   "confidence": "approximate",
+   "source": "asi_board",
+   "note": "two-storeyed like the vimana walls in ASI drawing"
+  },
+  "upper_floor_z": {
+   "value": 13.2,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "matches upper passage"
+  }
+ },
+ "side_stairs": {
+  "era": "chola",
+  "sides": [
+   "south (Vikrama Cholan tiruvasal)",
+   "north (Anukkan tiruvasal)"
+  ],
+  "mirror_note": "values for the south stair; mirror y for the north",
+  "door_clear_width": {
+   "value": 1.55,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "door_height": {
+   "value": 3.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "door_x_centre": {
+   "value": 15.5,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; OSM 16.0"
+  },
+  "door_wall_y": {
+   "value": -8.4,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "door_steps_y": {
+   "value": [
+    -8.3,
+    -6.9
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; three or four risers in the doorway"
+  },
+  "door_steps_rise": {
+   "value": 0.75,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "needed to reach 4.98 with sane risers"
+  },
+  "top_landing_y": {
+   "value": [
+    -11.15,
+    -8.4
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "top_landing_z": {
+   "value": 4.23,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "4.98 less doorway risers"
+  },
+  "upper_flight": {
+   "y_top": {
+    "value": -11.15,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+   },
+   "y_bottom": {
+    "value": -15.2,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+   },
+   "width": {
+    "value": 2.75,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+   },
+   "z_bottom": {
+    "value": 1.4,
+    "confidence": "measured",
+    "source": "venkataraman1985",
+    "note": "landing at upapitha top"
+   },
+   "risers": {
+    "value": 11,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "about 10 lines on plan; 0.257 m each"
+   }
+  },
+  "mid_landing_y": {
+   "value": [
+    -16.5,
+    -15.2
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "lower_flight": {
+   "y_top": {
+    "value": -16.5,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+   },
+   "y_bottom": {
+    "value": -20.5,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; OSM -18.5"
+   },
+   "width": {
+    "value": 4.2,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+   },
+   "risers": {
+    "value": 8,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "9 or so lines on plan; 0.175 m each"
+   }
+  }
+ },
+ "mahamandapa": {
+  "era": "chola",
+  "era_note": "walls Chola, left unfinished; middle collapsed and was closed crudely later",
+  "x_min": {
+   "value": 19.3,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+  },
+  "x_max": {
+   "value": 67.2,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error; includes the closed east hall"
+  },
+  "half_width_at_base": {
+   "value": 13.1,
+   "confidence": "derived",
+   "source": "osm",
+   "note": "OSM 12.3 to -13.5; equals half of 26.21"
+  },
+  "half_width_wall": {
+   "value": 12.18,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "pilasters continue in line with the vimana"
+  },
+  "wall_thickness": {
+   "value": 1.8,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "common adhishthana"
+  },
+  "cornice_z": {
+   "value": 12.4,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "lower cornice runs on from the vimana; photo gives 9.5-12.5"
+  },
+  "front_parapet_top_z": {
+   "value": 14.7,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "photo"
+  },
+  "rear_roof_z": {
+   "value": 12.4,
+   "confidence": "approximate",
+   "source": "asi_board",
+   "note": "photo; raised nave omitted"
+  },
+  "main_hall": {
+   "x_min": {
+    "value": 20.6,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "division between halls not on any opened plan"
+   },
+   "x_max": {
+    "value": 50.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "as above"
+   },
+   "y_min": {
+    "value": -10.38,
+    "confidence": "derived",
+    "source": "venkataraman1985",
+    "note": "half width less wall"
+   },
+   "y_max": {
+    "value": 10.38,
+    "confidence": "derived",
+    "source": "venkataraman1985"
+   },
+   "ceiling_z": {
+    "value": 11.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished; aisles probably lower"
+   },
+   "pillar_rows_ew": {
+    "value": 6,
+    "confidence": "measured",
+    "source": "balasubrahmanyam1975"
+   },
+   "pillar_rows_ns": {
+    "value": 6,
+    "confidence": "measured",
+    "source": "balasubrahmanyam1975"
+   },
+   "pillar_x": {
+    "value": [
+     24.0,
+     28.6,
+     33.2,
+     37.8,
+     42.4,
+     47.0
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "even grid"
+   },
+   "pillar_y": {
+    "value": [
+     -8.4,
+     -5.2,
+     -2.0,
+     2.0,
+     5.2,
+     8.4
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "4 m centre aisle"
+   },
+   "pillar_side": {
+    "value": 0.8,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "like ardhamandapa"
+   }
+  },
+  "east_hall": {
+   "x_min": {
+    "value": 51.2,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "as above"
+   },
+   "x_max": {
+    "value": 65.4,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "front wall 1.8 thick"
+   },
+   "y_min": {
+    "value": -10.38,
+    "confidence": "derived",
+    "source": "venkataraman1985"
+   },
+   "y_max": {
+    "value": 10.38,
+    "confidence": "derived",
+    "source": "venkataraman1985"
+   },
+   "ceiling_z": {
+    "value": 11.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "pillar_x": {
+    "value": [
+     55.5,
+     60.5
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "not in any source"
+   },
+   "pillar_y": {
+    "value": [
+     -8.4,
+     -5.2,
+     -2.0,
+     2.0,
+     5.2,
+     8.4
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "not in any source"
+   }
+  },
+  "inner_door_width": {
+   "value": 2.4,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "inner_door_height": {
+   "value": 4.5,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "east_door_width": {
+   "value": 2.4,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "dark opening in photo"
+  },
+  "east_door_height": {
+   "value": 4.5,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "photo"
+  }
+ },
+ "mukhamandapa_porch": {
+  "era": "unknown",
+  "era_note": "base Chola; pillars and roof Later Chola or after (Venkataraman); front stair later still",
+  "west_part": {
+   "x_min": {
+    "value": 67.2,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": 70.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": -8.4,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 8.4,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   }
+  },
+  "east_part": {
+   "x_min": {
+    "value": 70.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": 73.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": -5.2,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 5.2,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   }
+  },
+  "floor_z": {
+   "value": 4.5,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "about 0.5 below the wall base in the photo; photo solutions range 3.4-4.5"
+  },
+  "inner_steps_rise": {
+   "value": 0.48,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "makes up 4.98"
+  },
+  "roof_top_z": {
+   "value": 9.6,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "photo"
+  },
+  "pillar_height": {
+   "value": 4.0,
+   "confidence": "approximate",
+   "source": "photo_east",
+   "note": "photo; standing figures"
+  },
+  "front_stair": {
+   "x_top": {
+    "value": 73.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_bottom": {
+    "value": 84.3,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_centre": {
+    "value": 0.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "OSM 0.7"
+   },
+   "width": {
+    "value": 4.1,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "risers": {
+    "value": 16,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "counted in photo, +/-1"
+   },
+   "z_bottom": {
+    "value": 0.45,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "raised platform"
+   }
+  },
+  "side_stairs": {
+   "count": {
+    "value": 2,
+    "confidence": "measured",
+    "source": "venkataraman1985",
+    "note": "north and south flights"
+   },
+   "x_centre": {
+    "value": 69.0,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo"
+   },
+   "width": {
+    "value": 2.6,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "y_run": {
+    "value": [
+     8.4,
+     13.0
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "mirror for south"
+   },
+   "risers": {
+    "value": 17,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   }
+  }
+ },
+ "vimana_walls": {
+  "era": "chola",
+  "outer_width": {
+   "value": 24.36,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "24.38 on p.93 = 80 ft"
+  },
+  "outer_wall_inner_width": {
+   "value": 17.98,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "inner_wall_outer_width": {
+   "value": 14.63,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "sanctum_width": {
+   "value": 7.77,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "Somasundaram and others about 25.5 ft"
+  },
+  "outer_wall_thickness": {
+   "value": 3.19,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "(24.36-17.98)/2"
+  },
+  "inner_wall_thickness": {
+   "value": 3.43,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "(14.63-7.77)/2"
+  },
+  "wall_height": {
+   "value": 15.24,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "wall_base_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "wall_top_z": {
+   "value": 20.22,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "1.40+3.58+15.24, printed as 'nearly 20.22'"
+  },
+  "mid_cornice_z": {
+   "value": [
+    12.6,
+    14.05
+   ],
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "soffit to upper wall base; lower storey taller than upper (stated), 0.595 split from photo"
+  },
+  "bays_along_face": {
+   "value": [
+    {
+     "kind": "karna",
+     "from": -12.18,
+     "to": -9.7
+    },
+    {
+     "kind": "recess",
+     "from": -9.7,
+     "to": -7.6
+    },
+    {
+     "kind": "intermediate",
+     "from": -7.6,
+     "to": -5.4
+    },
+    {
+     "kind": "recess",
+     "from": -5.4,
+     "to": -3.3
+    },
+    {
+     "kind": "bhadra",
+     "from": -3.3,
+     "to": 3.3
+    },
+    {
+     "kind": "recess",
+     "from": 3.3,
+     "to": 5.4
+    },
+    {
+     "kind": "intermediate",
+     "from": 5.4,
+     "to": 7.6
+    },
+    {
+     "kind": "recess",
+     "from": 7.6,
+     "to": 9.7
+    },
+    {
+     "kind": "karna",
+     "from": 9.7,
+     "to": 12.18
+    }
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "recess_depth": {
+   "value": 0.6,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "bhadra_projection": {
+   "value": 0.35,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "pilasters_per_side": {
+   "value": 12,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  }
+ },
+ "vimana_openings": {
+  "cardinal": [
+   "south",
+   "west",
+   "north"
+  ],
+  "era": "chola",
+  "lower_width": {
+   "value": 2.0,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "lower_z": {
+   "value": [
+    4.98,
+    12.0
+   ],
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "full height per source; barred today"
+  },
+  "upper_width": {
+   "value": 1.5,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo ratio to lower"
+  },
+  "upper_z": {
+   "value": [
+    14.05,
+    18.2
+   ],
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo"
+  },
+  "first_tier_hatch_width": {
+   "value": 1.0,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "small opening at centre of first tier, west face"
+  }
+ },
+ "sanctum": {
+  "era": "chola",
+  "width": {
+   "value": 7.77,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "entry_x": {
+   "value": [
+    3.89,
+    12.18
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "through inner wall, passage and outer wall"
+  },
+  "entry_width": {
+   "value": 2.4,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "door_jamb_width": {
+   "value": 1.8,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; at both inner and outer door frames"
+  },
+  "door_height": {
+   "value": 4.5,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "linga_diameter": {
+   "value": 1.66,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "linga_height": {
+   "value": 3.95,
+   "confidence": "measured",
+   "source": "branfoot_sahapedia",
+   "note": "ASI book: 'more than 3.66'; popular 8.7 m not supported"
+  },
+  "pedestal_diameter": {
+   "value": 5.44,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "plan scales to 4.9"
+  },
+  "pedestal_height": {
+   "value": 1.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished; linga height taken as visible height above floor, so 2.35 m shows above the pedestal"
+  },
+  "walkway_round_pedestal": {
+   "value": 1.16,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "(7.77-5.44)/2"
+  },
+  "ceiling_z": {
+   "value": 20.22,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "see interior_open_to_tower"
+  },
+  "interior_open_to_tower": {
+   "value": true,
+   "confidence": "approximate",
+   "source": "photo_hollow",
+   "note": "CONFLICT: Venkataraman says a flat lid-like roof covers the cell at 20.22; the photo captioned inside the main tower shows a square shaft open to the tower with openings low in the walls. Modelled open, with an optional light ceiling"
+  },
+  "spout_side": {
+   "value": "north",
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "open drain through both walls"
+  },
+  "spout_x": {
+   "value": 4.0,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  }
+ },
+ "lower_ambulatory": {
+  "era": "chola",
+  "floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "ceiling_z": {
+   "value": 12.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished; paintings run floor to ceiling"
+  },
+  "width": {
+   "value": 1.675,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "(17.98-14.63)/2, printed 1.68; Balasubrahmanyam 1.88"
+  },
+  "half_outer": {
+   "value": 8.99,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "half_inner": {
+   "value": 7.315,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "chambers": {
+   "value": 15,
+   "confidence": "measured",
+   "source": "balasubrahmanyam1975",
+   "note": "plus the entrance bay = 16"
+  },
+  "sill_thickness": {
+   "value": 0.46,
+   "confidence": "measured",
+   "source": "balasubrahmanyam1975"
+  },
+  "sill_opening_width": {
+   "value": 1.4,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "chamber_breaks_along_side": {
+   "value": [
+    [
+     -8.99,
+     -6.7
+    ],
+    [
+     -6.25,
+     -2.5
+    ],
+    [
+     -2.0,
+     1.95
+    ],
+    [
+     2.45,
+     6.05
+    ],
+    [
+     6.5,
+     8.99
+    ]
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "sculptures": {
+   "value": 3,
+   "confidence": "measured",
+   "source": "balasubrahmanyam1975",
+   "note": "large stone Shiva figures at south, west, north centres"
+  },
+  "access": {
+   "value": "from the entrance bay between ardhamandapa and sanctum, turning left (south) or right (north)",
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "plan"
+  }
+ },
+ "upper_ambulatory": {
+  "era": "chola",
+  "floor_z": {
+   "value": 13.2,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "level of mid-cornice"
+  },
+  "ceiling_z": {
+   "value": 19.4,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "width": {
+   "value": 1.675,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "assumed same as below"
+  },
+  "half_outer": {
+   "value": 8.99,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "half_inner": {
+   "value": 7.315,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "karana_panels_carved": {
+   "value": 81,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  },
+  "karana_panels_blank": {
+   "value": 27,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "108-81"
+  },
+  "karana_band_z": {
+   "value": [
+    14.0,
+    15.1
+   ],
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "source says eye level on the outer face of the inner wall"
+  },
+  "karana_start": {
+   "value": "south wing of the east face, then south, west, north",
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  }
+ },
+ "stair_between_ambulatories": {
+  "era": "unknown",
+  "evidence": {
+   "value": "The hatched block with a stepped edge in the south-west part of the ardhamandapa on the published plan is read here as the stair. No text opened says so; a visitor blog only says one steep flight beside the garbhagriha leads up",
+   "confidence": "approximate",
+   "source": "blog_meghasen",
+   "note": "inference"
+  },
+  "form": {
+   "value": "dog-leg, two flights",
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "assumed so that 8.22 m of rise fits the hatched footprint at a walkable 43 deg"
+  },
+  "footprint_x": {
+   "value": [
+    12.7,
+    14.5
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%; hatch engulfs the two southern pillars"
+  },
+  "footprint_y": {
+   "value": [
+    -6.9,
+    -1.0
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "flight_1": {
+   "x": {
+    "value": [
+     13.6,
+     14.5
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "y_bottom": {
+    "value": -1.3,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "y_top": {
+    "value": -5.7,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "z_bottom": {
+    "value": 4.98,
+    "confidence": "derived",
+    "source": "venkataraman1985"
+   },
+   "z_top": {
+    "value": 9.09,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "half the rise"
+   }
+  },
+  "turn_landing_y": {
+   "value": [
+    -6.9,
+    -5.7
+   ],
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "inference"
+  },
+  "flight_2": {
+   "x": {
+    "value": [
+     12.7,
+     13.6
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "y_bottom": {
+    "value": -5.7,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "y_top": {
+    "value": -1.3,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "inference"
+   },
+   "z_bottom": {
+    "value": 9.09,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "half the rise"
+   },
+   "z_top": {
+    "value": 13.2,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "upper floor"
+   }
+  },
+  "risers_total": {
+   "value": 30,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "0.274 m each"
+  },
+  "door_to_passage_y_centre": {
+   "value": -0.6,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "through the upper east wall into the central bay; inference"
+  },
+  "door_to_passage_width": {
+   "value": 1.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "inference"
+  },
+  "door_to_passage_height": {
+   "value": 2.1,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "inference"
+  }
+ },
+ "vimana_tower": {
+  "era": "chola",
+  "total_height": {
+   "value": 63.4,
+   "confidence": "measured",
+   "source": "balasubrahmanyam1975",
+   "note": "courtyard floor to top of finial, ASI re-measurement during cleaning. See geometry.md for 57.9/59.8/61/66 m"
+  },
+  "alternative_heights_not_used": {
+   "fergusson_190ft": {
+    "value": 57.91,
+    "confidence": "measured",
+    "source": "balasubrahmanyam1975",
+    "note": "quoted by Balasubrahmanyam as superseded"
+   },
+   "ignca": {
+    "value": 59.82,
+    "confidence": "measured",
+    "source": "igc2020",
+    "note": "quoted second-hand from IGNCA"
+   },
+   "branfoot": {
+    "value": "slightly under 60",
+    "confidence": "measured",
+    "source": "branfoot_sahapedia"
+   },
+   "round_200ft": {
+    "value": 60.96,
+    "confidence": "measured",
+    "source": "sivaramamurti_asi"
+   },
+   "tradition_216ft": {
+    "value": 65.84,
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "'about 216 feet'"
+   }
+  },
+  "tier_count": {
+   "value": 13,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "14 in Somasundaram and Branfoot, who count one more storey"
+  },
+  "tier1_base_width": {
+   "value": 23.9,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "'slightly less than 24'"
+  },
+  "tiers": [
+   {
+    "id": "tier_01",
+    "z_bottom": {
+     "value": 20.22,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 4.2,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 23.9,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_02",
+    "z_bottom": {
+     "value": 24.42,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 3.0,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 21.74,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_03",
+    "z_bottom": {
+     "value": 27.42,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.7,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 20.19,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_04",
+    "z_bottom": {
+     "value": 30.12,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.5,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 18.8,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_05",
+    "z_bottom": {
+     "value": 32.62,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.35,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 17.52,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_06",
+    "z_bottom": {
+     "value": 34.97,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.25,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 16.31,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_07",
+    "z_bottom": {
+     "value": 37.22,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.2,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 15.15,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_08",
+    "z_bottom": {
+     "value": 39.42,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.15,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 14.02,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_09",
+    "z_bottom": {
+     "value": 41.57,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.1,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 12.91,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_10",
+    "z_bottom": {
+     "value": 43.67,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.05,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 11.83,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_11",
+    "z_bottom": {
+     "value": 45.72,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 2.0,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 10.77,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_12",
+    "z_bottom": {
+     "value": 47.72,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 1.95,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 9.74,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   },
+   {
+    "id": "tier_13",
+    "z_bottom": {
+     "value": 49.67,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "cumulative"
+    },
+    "height": {
+     "value": 1.88,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "photo proportions: upper tiers nearly equal, lowest tallest; scaled to fit 31.33"
+    },
+    "width": {
+     "value": 8.74,
+     "confidence": "approximate",
+     "source": "photo_east",
+     "note": "straight taper 23.9 to 7.77, as the photo edges are nearly straight"
+    }
+   }
+  ],
+  "tiers_total_height": {
+   "value": 31.33,
+   "confidence": "derived",
+   "source": "balasubrahmanyam1975",
+   "note": "63.40 - 20.22 - 8.50 - 3.35"
+  },
+  "printed_pyramid_height": {
+   "value": 36.5,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "Not used for the tiers alone: it would leave only 3.3 m for neck and dome. If it runs to the dome top, 20.22+36.5+3.35 = 60.07, which matches the ~60 m school"
+  },
+  "capstone_width": {
+   "value": 7.77,
+   "confidence": "measured",
+   "source": "venkataraman1985",
+   "note": "25.5 ft; one block per tradition, several pieces per Branfoot"
+  },
+  "capstone_top_z": {
+   "value": 51.55,
+   "confidence": "derived",
+   "source": "balasubrahmanyam1975"
+  },
+  "corner_nandis": {
+   "count": {
+    "value": 8,
+    "confidence": "measured",
+    "source": "venkataraman1985",
+    "note": "two at each corner"
+   },
+   "length": {
+    "value": 1.98,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "width": {
+    "value": 1.68,
+    "confidence": "measured",
+    "source": "balasubrahmanyam1975"
+   },
+   "height": {
+    "value": 1.5,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo"
+   }
+  },
+  "neck": {
+   "shape": {
+    "value": "octagonal",
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "sikhara called octagonal; neck follows"
+   },
+   "z_bottom": {
+    "value": 51.55,
+    "confidence": "derived",
+    "source": "balasubrahmanyam1975"
+   },
+   "height": {
+    "value": 3.2,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo proportion"
+   },
+   "width": {
+    "value": 5.6,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo proportion"
+   }
+  },
+  "dome": {
+   "shape": {
+    "value": "octagonal, bulbous",
+    "confidence": "measured",
+    "source": "somasundaram1935"
+   },
+   "z_bottom": {
+    "value": 54.75,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "cumulative"
+   },
+   "height": {
+    "value": 5.3,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo proportion"
+   },
+   "width": {
+    "value": 6.9,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo proportion"
+   },
+   "nasi_count": {
+    "value": 4,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   }
+  },
+  "finial": {
+   "z_bottom": {
+    "value": 60.05,
+    "confidence": "derived",
+    "source": "balasubrahmanyam1975"
+   },
+   "height": {
+    "value": 3.35,
+    "confidence": "measured",
+    "source": "balasubrahmanyam1975",
+    "note": "measured in cleaning; 3.80 and 3.66 are older figures that may include the hidden tenon"
+   },
+   "max_diameter": {
+    "value": 1.1,
+    "confidence": "approximate",
+    "source": "photo_east",
+    "note": "photo"
+   }
+  },
+  "hollow": {
+   "base_width": {
+    "value": 7.77,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "base_shape": {
+    "value": "square with inward ledges, corners rounding to a circle higher up",
+    "confidence": "approximate",
+    "source": "photo_hollow",
+    "note": "photo"
+   },
+   "circle_from_z": {
+    "value": 35.0,
+    "confidence": "approximate",
+    "source": "photo_hollow",
+    "note": "judged from photo"
+   },
+   "top_z": {
+    "value": 51.0,
+    "confidence": "approximate",
+    "source": "venkataraman1985",
+    "note": "closed by the capstone"
+   },
+   "top_width": {
+    "value": 2.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "profile_z_width": {
+    "value": [
+     [
+      20.22,
+      7.77
+     ],
+     [
+      28.0,
+      7.0
+     ],
+     [
+      35.0,
+      5.8
+     ],
+     [
+      43.0,
+      3.9
+     ],
+     [
+      51.0,
+      2.0
+     ]
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "smooth corbel; ledges of 0.1-0.2 m"
+   }
+  }
+ },
+ "niches": {
+  "era": "chola",
+  "position_note": "along = x on south/north faces, y on west/east faces",
+  "lower": [
+   {
+    "face": "south",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Bhikshatana",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Virabhadra",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -4.2,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Dakshinamurti (extra shrine)",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Kalantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Nataraja",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Harihara",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Lingodbhava",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Chandrasekhara (no halo)",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Chandrasekhara (halo)",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Ardhanarisvara",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Gangadhara",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "dvarapala",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Pasupata or Virabhadra",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Alingana-Chandrasekhara",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "east",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "Lingodbhava",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   },
+   {
+    "face": "east",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+    },
+    "deity": {
+     "value": "standing Shiva (Pasupata)",
+     "confidence": "measured",
+     "source": "venkataraman1985"
+    }
+   }
+  ],
+  "upper": [
+   {
+    "face": "south",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "south",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "west",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": -2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 2.1,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 6.5,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "north",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "east",
+    "along": {
+     "value": -11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   },
+   {
+    "face": "east",
+    "along": {
+     "value": 11.0,
+     "confidence": "derived",
+     "source": "venkataraman1985",
+     "note": "same bays as below; photo confirms six on the west face"
+    },
+    "deity": {
+     "value": "Tripurantaka",
+     "confidence": "measured",
+     "source": "venkataraman1985",
+     "note": "Tripurantaka in differing poses; per-niche detail not published in opened text"
+    }
+   }
+  ],
+  "front_porch": [
+   {
+    "wall": "south",
+    "id": "south_1_ganesha",
+    "deity": {
+     "value": "Ganesha",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 24.0,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   },
+   {
+    "wall": "south",
+    "id": "south_2_vishnu",
+    "deity": {
+     "value": "Vishnu with Sri and Bhu",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 29.0,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   },
+   {
+    "wall": "mahamandapa west wall, south of neck",
+    "id": "mahamandapa_1_gajalakshmi",
+    "deity": {
+     "value": "Gajalakshmi",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 19.3,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   },
+   {
+    "wall": "north",
+    "id": "north_1_durga",
+    "deity": {
+     "value": "Durga (Mahishasuramardini)",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 24.0,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   },
+   {
+    "wall": "north",
+    "id": "north_2_bhairava",
+    "deity": {
+     "value": "Bhairava",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 29.0,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   },
+   {
+    "wall": "mahamandapa west wall, north of neck",
+    "id": "mahamandapa_1_sarasvati",
+    "deity": {
+     "value": "Sarasvati",
+     "confidence": "measured",
+     "source": "balasubrahmanyam1975"
+    },
+    "x": {
+     "value": 19.3,
+     "confidence": "approximate",
+     "source": "estimate",
+     "note": "four-and-a-half metre spacing; order from Balasubrahmanyam, position not published"
+    }
+   }
+  ],
+  "niche_width": {
+   "value": 1.0,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo ratio"
+  },
+  "niche_height": {
+   "value": 2.9,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo ratio, lower tier"
+  },
+  "upper_niche_height": {
+   "value": 1.9,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo ratio"
+  },
+  "dvarapala_height": {
+   "value": 5.49,
+   "confidence": "measured",
+   "source": "somasundaram1935",
+   "note": "18 ft; seven of the set. Photo suggests the west pair are nearer 4 m"
+  },
+  "lower_niche_sill_z": {
+   "value": 5.6,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo"
+  },
+  "upper_niche_sill_z": {
+   "value": 14.8,
+   "confidence": "approximate",
+   "source": "photo_west",
+   "note": "photo"
+  },
+  "dvarapala_pairs_total": {
+   "value": 9,
+   "confidence": "measured",
+   "source": "venkataraman1985"
+  }
+ },
+ "dakshinamurti_shrine": {
+  "era": "maratha",
+  "era_note": "later addition; repaired by Serfoji II 1801",
+  "x_min": {
+   "value": -5.7,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "x_max": {
+   "value": -2.7,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "y_min": {
+   "value": -16.7,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "y_max": {
+   "value": -12.2,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "floor_z": {
+   "value": 4.98,
+   "confidence": "derived",
+   "source": "venkataraman1985"
+  },
+  "height": {
+   "value": 4.0,
+   "confidence": "approximate",
+   "source": "estimate",
+   "note": "unpublished"
+  },
+  "stair_y": {
+   "value": [
+    -22.0,
+    -16.7
+   ],
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "stair_width": {
+   "value": 1.25,
+   "confidence": "derived",
+   "source": "venkataraman1985",
+   "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
+  },
+  "steps": {
+   "value": 21,
+   "confidence": "measured",
+   "source": "somasundaram1935",
+   "note": "0.237 m each to 4.98"
+  }
+ },
+ "subsidiary_shrines": {
+  "amman": {
+   "era": "unknown",
+   "x_min": {
+    "value": 94.0,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": 111.2,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": 10.5,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 47.5,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "era_note": "founded by a Pandya king, 13th c.; mandapa added in the Nayaka period",
+   "faces": {
+    "value": "south",
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "roof_z": {
+    "value": 6.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM height tag"
+   },
+   "vimana_centre": {
+    "value": [
+     103.0,
+     34.5
+    ],
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "middle of the north block"
+   },
+   "vimana_side": {
+    "value": 7.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "vimana_height": {
+    "value": 11.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "one-tier; unpublished"
+   },
+   "floor_z": {
+    "value": 1.2,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "door_width": {
+    "value": 1.8,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   }
+  },
+  "subrahmanya": {
+   "era": "nayaka",
+   "x_min": {
+    "value": -43.3,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": -1.8,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": 37.9,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 52.2,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "faces": {
+    "value": "east",
+    "confidence": "measured",
+    "source": "somasundaram1935"
+   },
+   "vimana_height": {
+    "value": 16.76,
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "tower 55 ft; OSM tag 12"
+   },
+   "vimana_tiers": {
+    "value": 2,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "printed_base_side": {
+    "value": 13.72,
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "45 ft; does not fit OSM (west part 4.6 wide) or the 1935 plan (8.2)"
+   },
+   "vimana_side": {
+    "value": 8.2,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan"
+   },
+   "vimana_centre": {
+    "value": [
+     -37.5,
+     44.8
+    ],
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM dome at -40.8,44.3, moved east to keep the 8.2 m block in the outline"
+   },
+   "corridor_length": {
+    "value": 15.24,
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "50 ft"
+   },
+   "corridor_width": {
+    "value": 8.2,
+    "confidence": "derived",
+    "source": "somasundaram1935",
+    "note": "site plan"
+   },
+   "hall_side": {
+    "value": 15.24,
+    "confidence": "measured",
+    "source": "somasundaram1935",
+    "note": "50 ft square; OSM 15.6 x 14.3"
+   },
+   "hall_x_min": {
+    "value": -19.8,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "floor_z": {
+    "value": 1.5,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "roof_z": {
+    "value": 6.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM tag"
+   },
+   "stairs": {
+    "value": "both flanks of the shrine plus east entrance",
+    "confidence": "measured",
+    "source": "somasundaram1935"
+   }
+  },
+  "chandikeshvara": {
+   "era": "chola",
+   "x_min": {
+    "value": 6.3,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": 12.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": 22.7,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 32.9,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "faces": {
+    "value": "south",
+    "confidence": "approximate",
+    "source": "somasundaram1935",
+    "note": "stairs drawn on the south edge of the site plan"
+   },
+   "height": {
+    "value": 10.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM tag 12"
+   },
+   "tiers": {
+    "value": 1,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "floor_z": {
+    "value": 2.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "high base like the main temple; unpublished"
+   },
+   "note": {
+    "value": "OSM labels this 'Perumal temple'; the 1935 plan puts Chandeshvara here",
+    "confidence": "derived",
+    "source": "somasundaram1935"
+   }
+  },
+  "ganesha": {
+   "era": "maratha",
+   "x_min": {
+    "value": -44.7,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": -30.7,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": -28.5,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": -19.9,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "faces": {
+    "value": "east",
+    "confidence": "derived",
+    "source": "osm",
+    "note": "dome at west end"
+   },
+   "height": {
+    "value": 11.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM tag"
+   },
+   "tiers": {
+    "value": 3,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "hall_pillars": {
+    "value": 4,
+    "confidence": "measured",
+    "source": "venkataraman1985"
+   },
+   "floor_z": {
+    "value": 1.2,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "'high plinth'"
+   }
+  },
+  "karuvurar": {
+   "era": "modern",
+   "x_min": {
+    "value": -39.9,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": -32.8,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": 12.3,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 20.8,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "era_note": "rebuilt about 1905 on an older platform",
+   "height": {
+    "value": 5.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM tag 6"
+   },
+   "floor_z": {
+    "value": 0.6,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   }
+  },
+  "nataraja_mandapa": {
+   "era": "maratha",
+   "x_min": {
+    "value": 145.0,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "x_max": {
+    "value": 155.6,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_min": {
+    "value": 33.4,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "y_max": {
+    "value": 49.8,
+    "confidence": "derived",
+    "source": "osm",
+    "note": "OSM outline rotated 20.05 deg into temple axes; expect 1-2 m error"
+   },
+   "height": {
+    "value": 6.0,
+    "confidence": "approximate",
+    "source": "osm",
+    "note": "OSM tag"
+   },
+   "floor_z": {
+    "value": 1.0,
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unpublished"
+   },
+   "faces": {
+    "value": "south",
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unverified"
+   }
+  },
+  "varahi": {
+   "era": "modern",
+   "x_min": {
+    "value": 67.0,
+    "confidence": "approximate",
+    "source": "asi_board",
+    "note": "ASI board shows it in the lawn near the south cloister; +/-15 m"
+   },
+   "x_max": {
+    "value": 71.0,
+    "confidence": "approximate",
+    "source": "asi_board",
+    "note": "ASI board shows it in the lawn near the south cloister; +/-15 m"
+   },
+   "y_min": {
+    "value": -46.0,
+    "confidence": "approximate",
+    "source": "asi_board",
+    "note": "ASI board shows it in the lawn near the south cloister; +/-15 m"
+   },
+   "y_max": {
+    "value": -42.0,
+    "confidence": "approximate",
+    "source": "asi_board",
+    "note": "ASI board shows it in the lawn near the south cloister; +/-15 m"
+   },
+   "height": {
+    "value": 3.0,
+    "confidence": "approximate",
+    "source": "venkataraman1985",
+    "note": "'cement cubicle'"
+   },
+   "faces": {
+    "value": "north",
+    "confidence": "approximate",
+    "source": "estimate",
+    "note": "unverified"
+   }
+  }
+ },
+ "sources": {
+  "venkataraman1985": {
+   "title": "B. Venkataraman, Rajarajesvaram: The Pinnacle of Chola Art (1985), text pp. 79-117 incl. fig. L2 and ground plan (p.115)",
+   "url": "https://archive.org/details/flEe_rajarajesvaram-the-pinnacle-of-chola-art-by-b.-venkata-raman-mudgala-trust-madras"
+  },
+  "balasubrahmanyam1975": {
+   "title": "S.R. Balasubrahmanyam, Middle Chola Temples (1975), pp. 16-31 and ground plan; relays ASI measurements",
+   "url": "https://archive.org/details/MiddleCholaTemplesRajarajaIToKulottungaIAd9851070"
+  },
+  "somasundaram1935": {
+   "title": "J.M. Somasundaram, The Great Temple at Tanjore (1935), pp. 6-13 and dimensioned site plan",
+   "url": "https://archive.org/details/dli.rmrl.010066"
+  },
+  "sivaramamurti_asi": {
+   "title": "C. Sivaramamurti, The Great Chola Temples (ASI)",
+   "url": "https://archive.org/details/greatcholatemple00siva"
+  },
+  "branfoot_sahapedia": {
+   "title": "Crispin Branfoot, The Great Chola Temples, Sahapedia",
+   "url": "https://sahapedia.org/the-chola-temples"
+  },
+  "igc2020": {
+   "title": "Arunkumar & Premalatha, Engineering Performance of the Foundation of Thanjavur Brihadeeswarar Temple, Indian Geotechnical Conference 2020",
+   "url": "https://www.igs.org.in/storage/proceedings-uploads/TH-07-001-160523075043.pdf"
+  },
+  "osm": {
+   "title": "OpenStreetMap via Overpass API, data (c) OpenStreetMap contributors, ODbL 1.0; snapshot 2026-12-29",
+   "url": "https://www.openstreetmap.org/way/120390896"
+  },
+  "asi_board": {
+   "title": "ASI site-map board (axonometric), photo on Wikimedia Commons, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%22A_Illustrated_Site_Map_of_the_The_Big_Temple%22.JPG"
+  },
+  "photo_west": {
+   "title": "West face of vimana, Wikimedia Commons, CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Back_side_view_of_brihadeeshwar_temple.jpg"
+  },
+  "photo_east": {
+   "title": "East front, Wikimedia Commons, CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Brihadishvara_Temple_front_straight_view_from_East.jpg"
+  },
+  "photo_hollow": {
+   "title": "Interior of tower looking up, Wikimedia Commons, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:PeruvudaiyarKoyilThanjavurInsideMainTower.jpg"
+  },
+  "photo_keralantakan": {
+   "title": "Keralantakan gopuram from west, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%22A_beautiful_view_of_Keralantakan_entrance_backside_The_Big_Temple%22.JPG"
+  },
+  "photo_rajarajan": {
+   "title": "Rajarajan gopuram from west, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%22A_Full_Shot_of_Rajarajan_Entrance_Backside_View_of_The_Big_Temple%22.JPG"
+  },
+  "photo_maratha": {
+   "title": "Maratha entrance, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%22A_Royal_Look_of_Mratti_Entrance_of_The_Big_Temple%22.JPG"
+  },
+  "photo_cloister": {
+   "title": "Cloister elevation, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:1-Brihadeeswara_Temple-Collonade_elevation-_Thanjavur-Tamilnadu_07.jpg"
+  },
+  "photo_nandi": {
+   "title": "Nandi mandapa and flag mast from west, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Brihadishvara_Temple_Nandhi_with_mandapam_view_from_temple_Entrance.jpg"
+  },
+  "blog_meghasen": {
+   "title": "Blog, last resort: visitor account of the climb to the upper passage",
+   "url": "https://meghasen.in/temple-tales/thanjavur-big-temple-some-lesser-known-facts/"
+  },
+  "estimate": {
+   "title": "Modelling estimate by the researcher, no publication; see each note",
+   "url": null
+  }
+ }
+}

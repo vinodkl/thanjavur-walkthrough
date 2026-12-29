@@ -1,0 +1,934 @@
+[
+  {
+    "id": "fort-and-moat",
+    "title": "A temple inside a fort",
+    "place": "Outer fortification wall and moat on either side of the entrance causeway",
+    "stopId": "outer-gate",
+    "summary": "The outer rampart, with bastions and gun-holes, turned the temple into a military post in the 1700s.",
+    "body": "The wall in front of you has bastions and gun-holes, which no temple needs for worship. Scholars disagree about its beginnings. A hymn by Karuvur Devar, traditionally a contemporary of Rajaraja, describes Thanjavur as moated, and S. R. Balasubrahmanyam took that as evidence for early defences. Others credit the present fort walls to the Nayaka rulers of the 16th century. Its later use is clearer. French and British forces occupied the temple in the 18th century, and it served as an arsenal and barracks. Worship was interrupted, and major repairs followed under the Maratha ruler Serfoji II around 1801.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Setting and gateways",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210431.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Plan, repairs and name",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210435.html"
+      },
+      {
+        "title": "Prof. V. Selvakumar, Brihadeesvara Temple, Thanjavur, Google Arts & Culture",
+        "url": "https://artsandculture.google.com/story/brihadeesvara-temple-thanjavur-friends-of-heritage-sites/HgWhnVO44mWnIw?hl=en"
+      },
+      {
+        "title": "James Fergusson, History of Indian and Eastern Architecture (1876), pp. 343-345",
+        "url": "https://archive.org/details/historyindianan03ferggoog"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 73",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p84.pdf"
+      },
+      {
+        "title": "Summary of The Hindu report on the ASI rampart work, ClarityUPSC, 2026 (secondary)",
+        "url": "https://clarityupsc.com/news/article/brihadiswara-temple-rs-59-lakh-asi-work-to-protect-the-rampart-4492"
+      }
+    ]
+  },
+  {
+    "id": "world-heritage",
+    "title": "World Heritage, in two steps",
+    "place": "Beside the entrance path, before the Keralantakan gopuram",
+    "stopId": "outer-gate",
+    "summary": "Thanjavur was listed by UNESCO in 1987, and two sister temples joined it in 2004.",
+    "body": "The Thanjavur temple entered the World Heritage List on its own in 1987. In 2004 the listing grew to include the temples at Gangaikondacholapuram and Darasuram, and the group became the Great Living Chola Temples. The word living matters. These are protected monuments, but they are also working places of worship. At Thanjavur the Archaeological Survey of India looks after the fabric, the state's religious endowments department oversees temple administration, and the former Maratha royal family holds the hereditary trusteeship. Even a special ritual needs the agreement of the conservators.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Great Living Chola Temples, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Living_Chola_Temples"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 74",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p85.pdf"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 76",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p87.pdf"
+      }
+    ]
+  },
+  {
+    "id": "keralantakan-name",
+    "title": "A gate named after a victory",
+    "place": "Keralantakan gopuram, east face, over the passage",
+    "stopId": "keralantakan",
+    "summary": "The outer gateway carries one of Rajaraja's war titles.",
+    "body": "Rajaraja I called this gate Keralantakan, a royal title that celebrates his victory over the ruler of Kerala. It dates from around 1010. The gateway has five storeys. The lower three are granite, while the upper ones are brick and mortar. The bright, crowded plaster figures on the upper tiers are not Chola work: IGNCA dates them to the 17th century, under the Nayakas. Look for Shiva and his family on the outer, eastern side and forms of Vishnu on the inner, western side. Many of the stone niches on the storey below them are empty.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Outer Gopuram",
+        "url": "https://ignca.gov.in/brhadisvaratemple/OUTER_%20GOPURAM/images/Des_Og.html"
+      },
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Setting and gateways",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210431.html"
+      }
+    ]
+  },
+  {
+    "id": "rajarajan-reliefs",
+    "title": "Stories along the base",
+    "place": "Rajarajan gopuram, small panels between the pilasters on the base of the outer (east) side",
+    "stopId": "rajarajan",
+    "summary": "Small carved panels tell stories of Shiva, and some of the series was never finished.",
+    "body": "Look low on the base of the second gate. Between the little pilasters are small story panels. They include the marriage of Shiva and Parvati, Shiva saving the young devotee Markandeya from death, and Arjuna winning a divine weapon from Shiva, who had come disguised as a hunter. Another shows Shiva burning up Kama, the god of desire. Like the dance reliefs high inside the tower, the set was left incomplete. This gate, called Rajarajan after the king himself, is smaller than the outer one but much more richly decorated.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Inner Gopuram",
+        "url": "https://ignca.gov.in/brhadisvaratemple/INNER_%20GOPURAM/images/Des_IG.html"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      }
+    ]
+  },
+  {
+    "id": "giant-guardians",
+    "title": "Guardians carved from single stones",
+    "place": "Rajarajan gopuram, east face, one figure on each side of the passage",
+    "stopId": "rajarajan",
+    "summary": "Two colossal door guardians, each cut from one block, face everyone who enters.",
+    "body": "These two door guardians, or dvarapalas, stand more than 16 feet (about 5 metres) tall, and each is carved from a single piece of granite. IGNCA identifies them as Nandi and Mahakala, the chief gatekeepers of Shiva. Tusks, heavy clubs and wide eyes warn visitors to arrive in the right frame of mind. They are the first of a large team. S. R. Balasubrahmanyam counted 18 dvarapalas across the temple, guarding this gate, the halls, the sanctum and the openings in the tower walls. Compare their poses as you go.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Inner Gopuram",
+        "url": "https://ignca.gov.in/brhadisvaratemple/INNER_%20GOPURAM/images/Des_IG.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      }
+    ]
+  },
+  {
+    "id": "temple-loans",
+    "title": "The temple as a lender",
+    "place": "Rajarajan gopuram, inscribed walls on both sides inside the passage",
+    "stopId": "rajarajan",
+    "summary": "Inscriptions here record deposits lent out at one eighth interest a year to pay for worship.",
+    "body": "The writing on these walls is partly a set of financial records. Donors gave gold coins, the temple lent them to markets and villages, and the borrowers paid interest of one eighth of a coin per coin each year, or 12.5 percent. That income paid for exact items. One entry in this gateway funds cardamom, flower buds and scented roots for the god's bathing water. Another pays the drummers at the annual festival. A related record, in the western cloister, funds 150 plantains a day for Ganesha. Each arrangement was meant to last as long as the moon and sun.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Inner Gopuram",
+        "url": "https://ignca.gov.in/brhadisvaratemple/INNER_%20GOPURAM/images/Des_IG.html"
+      }
+    ]
+  },
+  {
+    "id": "nandi-date",
+    "title": "Not the first Nandi",
+    "place": "Main Nandi in its pavilion, on the axis between the Rajarajan gopuram and the front steps",
+    "stopId": "nandi",
+    "summary": "The giant bull is one block of stone, but most scholars place it centuries after Rajaraja.",
+    "body": "This bull is carved from one block and is usually estimated to weigh about 25 tonnes. Many visitors assume it is as old as the tower. The art historian Crispin Branfoot dates both the present Nandi and its pavilion to the 16th century, under the Nayakas, and says the original Chola Nandi was moved beside the southern enclosure wall. Other writers date only the pavilion securely and leave the bull's own date open. The polished black look is misleading too: in the 1870s James Fergusson found it so thickly coated by daily oiling that it resembled bronze.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Nandi Mandapa",
+        "url": "https://ignca.gov.in/brhadisvaratemple/NANDI_%20MANDAPA/images/Des_Nm.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      },
+      {
+        "title": "James Fergusson, History of Indian and Eastern Architecture (1876), pp. 343-345",
+        "url": "https://archive.org/details/historyindianan03ferggoog"
+      }
+    ]
+  },
+  {
+    "id": "nandi-growing",
+    "title": "The bull that would not stop growing",
+    "place": "Nandi's back, seen from the rear of the pavilion",
+    "stopId": "nandi",
+    "summary": "A favourite story says the Nandi kept growing until a nail was driven into its back.",
+    "body": "Local tradition says the Nandi grew larger year by year. People began to worry that it would burst out of its pavilion, so a nail was driven into its back, and the growing stopped. Stone does not grow, and nothing in the temple's inscriptions mentions the event, so this is a legend rather than a record. It may still tell us something. The animal really does fill its pavilion, and a smaller, older Nandi was replaced by a much larger one, which could easily have fed such a tale. That last link is a guess, not a proven origin.",
+    "status": "legend",
+    "sources": [
+      {
+        "title": "Brihadeeswara temple article recording the Nandi traditions, Sanskriti Magazine",
+        "url": "https://www.sanskritimagazine.com/?p=42042"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      }
+    ]
+  },
+  {
+    "id": "hall-rebuilt",
+    "title": "A hall rebuilt in stages",
+    "place": "Long hall (mahamandapa and mukhamandapa) between the front steps and the tower",
+    "stopId": "mandapa",
+    "summary": "The way in looks like one design, but its front half is a later rebuilding.",
+    "body": "The temple's long hall is really several buildings joined together. The rear part, close to the tower, keeps its Chola walls and niches. The front was once open at the sides and was rebuilt and enclosed much later. Sources differ on when: IGNCA says the 18th century, while other accounts point to Nayaka work around the 16th. IGNCA adds that the hall originally had an upper storey, while Branfoot says it was unfinished in the 11th century. The large front stairs are later too. In Rajaraja's day, grand side stairs near the tower gave much more direct access.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Mandapa",
+        "url": "https://ignca.gov.in/brhadisvaratemple/MANDAPA/images/Des_M.html"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "Notes on Certain Aspects of Brihadisvara Temple, Sahapedia",
+        "url": "https://www.sahapedia.org/notes-certain-aspects-of-brihadisvara-temple"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      }
+    ]
+  },
+  {
+    "id": "returned-bronzes",
+    "title": "A king comes home",
+    "place": "Bronze figures of Rajaraja and Lokamahadevi, kept in the ardhamandapa after their return in 2018",
+    "stopId": "mandapa",
+    "summary": "Bronzes identified as Rajaraja and his queen came back from an Ahmedabad museum in 2018.",
+    "body": "An inscription in the western cloister lists small bronze figures called the Great King and his consort, set up here before Rajaraja's 29th year. Scholars think they may show Rajaraja and Queen Lokamahadevi. In 2018 police recovered two bronzes from the Calico Museum in Ahmedabad, identified them as that pair, and said they had been stolen some 50 to 60 years earlier. Crowds greeted their return. The recovery is well documented. The exact match to the inscription, the date of the theft and the police account of who sold them rest on claims that we have not seen tested in court.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "Missing 1,000-year-old Chola bronze idols return, The News Minute, 2018",
+        "url": "https://www.thenewsminute.com/article/missing-1000-yr-old-chola-bronze-idols-return-tn-s-brihadeeswarar-temple-82349"
+      },
+      {
+        "title": "Idols of Rajaraja I and queen traced to Ahmedabad, DT Next, 31 May 2018",
+        "url": "https://www.dtnext.in/tamilnadu/2018/05/30/11th-century-idols-of-raja-raja-i-queen-stolen-60-years-ago-traced-to-ahmedabad"
+      },
+      {
+        "title": "Icons return to Thanjavur, Deccan Chronicle, 2 June 2018",
+        "url": "https://www.deccanchronicle.com/nation/current-affairs/020618/raja-raja-chola-vaazhga-cries-rent-thanjavur-air.html"
+      }
+    ]
+  },
+  {
+    "id": "linga",
+    "title": "The great linga",
+    "place": "Centre of the sanctum (garbhagriha), directly beneath the hollow tower",
+    "stopId": "sanctum",
+    "summary": "The massive linga was named after the king: Rajarajeshvara, Lord of Rajaraja.",
+    "body": "The heart of the temple is a huge, smooth stone linga, the form in which Shiva is worshipped here. Its first name was Rajarajeshvara, the Lord of Rajaraja, which bound the king and the god together. Published heights need care. Branfoot gives 3.95 metres for the linga, and the Archaeological Survey's guide says more than 3.66 metres. The figure of 8.7 metres repeated on many websites is far larger and does not fit those measurements. Above the sanctum the tower is hollow, built from rings of stone that step gradually inward.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      },
+      {
+        "title": "Brihadisvara Temple, Thanjavur, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur"
+      }
+    ]
+  },
+  {
+    "id": "linga-legend",
+    "title": "The linga that would not stay fixed",
+    "place": "Base (pitha) of the linga, where stone and pedestal meet",
+    "stopId": "sanctum",
+    "summary": "In temple legend, the saint Karuvur Devar solved a problem that had beaten the builders.",
+    "body": "A traditional tale says the king's workers could not fix the linga in place. The binding paste would not set, whatever they tried. A divine voice told the king to send for the holy man Karuvur Devar, who came, smiled at the struggle, and spat on the paste, which hardened at once. A different legend says a stone brought from the Narmada river grew into this enormous linga. These stories were told to show the power of saints and of Shiva. The inscriptions point instead to Ishana Shiva as the king's priest and spiritual guide.",
+    "status": "legend",
+    "sources": [
+      {
+        "title": "Notes on Certain Aspects of Brihadisvara Temple, Sahapedia",
+        "url": "https://www.sahapedia.org/notes-certain-aspects-of-brihadisvara-temple"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Karuvur Devar Shrine",
+        "url": "https://ignca.gov.in/brhadisvaratemple/KARUVUR_%20DEVAR/images/Des_Kds.html"
+      }
+    ]
+  },
+  {
+    "id": "consecrations",
+    "title": "Renewed with sacred water",
+    "place": "Doorway of the sanctum; the same rite also reaches the finial at the top of the tower",
+    "stopId": "sanctum",
+    "summary": "The temple is ritually renewed from time to time, most recently on 5 February 2020.",
+    "body": "In a kumbhabhishekam, priests charge pots of water with sacred power, then pour it over the finials and images to renew the temple. Recent ceremonies took place in 1980, 1997 and 2020. In June 1997 fire swept through a temporary thatched ritual hall in the grounds. Contemporary reports speak of 40 or more deaths, though totals vary. The rite was finished two days later. Before the ceremony on 5 February 2020, a public argument over language reached the courts. Prayers were offered in both Tamil and Sanskrit, and thousands of people watched.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 76",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p87.pdf"
+      },
+      {
+        "title": "Temple Ablaze (eyewitness account), Hinduism Today, September 1997",
+        "url": "https://www.hinduismtoday.com/magazine/september-1997/1997-09-temple-ablaze/"
+      },
+      {
+        "title": "Thanjavur Big Temple consecration on February 5, Deccan Herald, 2020",
+        "url": "https://www.deccanherald.com/india/thanjavur-big-temple-consecration-on-february-5-797517.html"
+      },
+      {
+        "title": "Consecration of Thanjavur's Big Temple performed, Matters India (from The Hindu), 5 February 2020",
+        "url": "https://mattersindia.com/2020/02/consecration-of-thanjavurs-big-temple-performed"
+      }
+    ]
+  },
+  {
+    "id": "hidden-murals",
+    "title": "Paintings under paintings",
+    "place": "Walls of the narrow passage around the sanctum, lower level",
+    "stopId": "painted-passage",
+    "summary": "In the early 1930s a scholar spotted 11th-century paintings beneath a later painted layer.",
+    "body": "Around 1930 and 1931, S. K. Govindaswami of Annamalai University explored this dark passage by the light of a small oil lamp. At first he saw only Nayaka paintings. Then, where the plaster had crumbled, he noticed an older layer below. He had found rare Chola murals from the time of the temple's founding. They are often called frescoes, but the technique is still discussed. Govindaswami himself suggested a mix of fresco and tempera. The passage is normally closed to visitors to protect the fragile walls, and full-size reproductions are shown in an interpretation centre.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Chola Murals, Sahapedia",
+        "url": "https://www.sahapedia.org/chola-murals-0"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Ganapati and mural paintings",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210438.html"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 77",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p88.pdf"
+      }
+    ]
+  },
+  {
+    "id": "peeling-layers",
+    "title": "How one painting was lifted off another",
+    "place": "Boundary between exposed Chola painting and surviving Nayaka painting, passage around the sanctum",
+    "stopId": "painted-passage",
+    "summary": "Some Nayaka paintings were chipped away before conservators learned to save both layers.",
+    "body": "The story of a flawless rescue is only half true. S. Subbaraman, a conservation chemist with the Archaeological Survey, later wrote that early workers simply chipped off Nayaka painting to reach the Chola work below. After he took charge of the southern region's chemistry branch in 1975, he developed another way: detach the upper layer in panels, mount it on fibreglass, and leave the older painting on the wall. A book of 1975 gives a rosier view of the early work, saying both layers were kept. Several chambers still carry Nayaka murals today.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "S. Subbaraman, letter on the Thanjavur murals, Star of Mysore, 30 May 2021",
+        "url": "https://starofmysore.com/?p=273814"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Ganapati and mural paintings",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210438.html"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 75",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p86.pdf"
+      }
+    ]
+  },
+  {
+    "id": "tripurantaka-mural",
+    "title": "Shiva goes to war",
+    "place": "Large Chola mural in chamber 11, on the north side of the passage",
+    "stopId": "painted-passage",
+    "summary": "The most dramatic Chola mural shows eight-armed Shiva riding against the demons of three cities.",
+    "body": "Shiva fills this wall as Tripurantaka, destroyer of three demon cities. He stands with eight arms in a chariot driven by the god Brahma, joined by Karttikeya on a peacock, Ganesha on a mouse and Kali on a lion. The demons fight on while their frightened women cling to them. Critics rank it among the finest paintings of the Chola age. The same form of Shiva is repeated about thirty times on the outside of the tower. Scholars have suggested why: a conquering king may have seen his own victories reflected in this god's.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Ganapati and mural paintings",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210438.html"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      },
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      }
+    ]
+  },
+  {
+    "id": "king-and-guru",
+    "title": "Is this really the king?",
+    "place": "Chola painting of two men, one behind the other, on a jamb near chamber 10 of the passage",
+    "stopId": "painted-passage",
+    "summary": "A famous pair of faces is usually called Rajaraja and his guru, but the label is not certain.",
+    "body": "Books, posters and films use this painting as a portrait of Rajaraja I with the sage Karuvur Devar. Older scholarship, including the Archaeological Survey's own guidebook, says so directly. No painted label names either man, though, and the identification rests on interpretation. Newer photography has led researchers to question other traditional readings in this passage: a scene once taken as Shiva the teacher has been reinterpreted as a royal guru under a banyan tree. So enjoy it as a superb Chola painting, and treat the names as a strong tradition rather than a fact.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Ganapati and mural paintings",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210438.html"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      },
+      {
+        "title": "Brihadisvara Temple, Thanjavur, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur"
+      },
+      {
+        "title": "Chola Murals, Sahapedia",
+        "url": "https://www.sahapedia.org/chola-murals-0"
+      }
+    ]
+  },
+  {
+    "id": "karanas",
+    "title": "Shiva demonstrates the dance",
+    "place": "Upper passage around the sanctum tower, carved on the inner wall, starting beside the east entrance and running clockwise",
+    "stopId": "karana-gallery",
+    "summary": "Eighty-one carved panels show Shiva himself performing the moves of classical dance theory.",
+    "body": "High inside the tower, in a passage few visitors ever saw, four-armed Shiva dances through a numbered sequence. The panels follow the 108 karanas, units of movement described in the ancient performance manual, the Natya Shastra. They are the earliest known attempt to carve the series. Later temples, such as Chidambaram, show other dancers, but here the performer is the god. The first panel shows an offering of flowers, a fitting way to open a dance. Scholars recognised the reliefs only in the 1950s, long after the more accessible Chidambaram set had become famous.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      },
+      {
+        "title": "Shiva's Karanas in the temples of Tamil Nadu, asianart.com",
+        "url": "https://asianart.com/articles/karanas/karanas.pdf"
+      },
+      {
+        "title": "Notes on Certain Aspects of Brihadisvara Temple, Sahapedia",
+        "url": "https://www.sahapedia.org/notes-certain-aspects-of-brihadisvara-temple"
+      }
+    ]
+  },
+  {
+    "id": "karanas-unfinished",
+    "title": "Why does the dance stop at 81?",
+    "place": "Upper passage, at the north-west corner where the carved panels end and blank blocks begin",
+    "stopId": "karana-gallery",
+    "summary": "The last 27 panels were set in place but never carved, and nobody knows why.",
+    "body": "At the north-west corner the dance stops. The remaining blocks are in place but blank, so space for all 108 poses was clearly planned. Some finished-looking panels also have hands or objects left uncarved. This suggests the figures were cut in place after the wall was built. Popular explanations include a death, a war, a change of plan, or the hope that dancers would complete the series themselves. None is supported by an inscription. The honest answer is that work ended before the programme did, and we do not know the reason.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "Notes on Certain Aspects of Brihadisvara Temple, Sahapedia",
+        "url": "https://www.sahapedia.org/notes-certain-aspects-of-brihadisvara-temple"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): The Central Shrine",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210432.html"
+      },
+      {
+        "title": "Shiva's Karanas in the temples of Tamil Nadu, asianart.com",
+        "url": "https://asianart.com/articles/karanas/karanas.pdf"
+      }
+    ]
+  },
+  {
+    "id": "founding-order",
+    "title": "The king has it written in stone",
+    "place": "Inscription no. 1, upper tier of the base mouldings, north and west walls of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "Rajaraja's order to record every gift is carved on the temple he says he built.",
+    "body": "On the 20th day of his 26th year as king, Rajaraja I gave an order from his palace at Thanjavur: the gifts to this stone temple by himself, his elder sister, his queens and others were to be cut into its walls. The text states that he had the temple built and names it Rajarajeshvara. It then goes on for 107 paragraphs, listing vessels, trumpets and ornaments of gold. Some were made from treasure taken in his wars against the Chera and Pandya kings. Nobody recorded the exact start of building; 1003 is a common modern estimate.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 1, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-1"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Rajarajesvaram",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210430.html"
+      }
+    ]
+  },
+  {
+    "id": "temple-names",
+    "title": "One temple, many names",
+    "place": "South-east corner of the main tower, where the inscribed base can be seen",
+    "stopId": "vimana-exterior",
+    "summary": "Brihadeeswarar is a later name; the builder called it Rajarajeshvaram.",
+    "body": "Rajaraja named his temple Rajarajeshvaram, the temple of the Lord of Rajaraja. The inscriptions also use Dakshina Meru, linking it with Meru, the mountain at the centre of the universe, but placed in the south. By Nayaka times the god was called the Great Lord in Tamil, which gives the name Peruvudaiyar. Brihadishvara, also spelled Brihadeeswarar, is the matching Sanskrit form. Local people often just say Periya Kovil, the Big Temple. So the name on most maps today is one that the founder would probably not have used himself.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Plan, repairs and name",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210435.html"
+      },
+      {
+        "title": "South Indian Inscriptions vol. II part 1, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-1"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      }
+    ]
+  },
+  {
+    "id": "finial",
+    "title": "The golden pot at the summit",
+    "place": "Finial (stupi or kalasam) at the very top of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "An inscription dates the gift of the gilded finial to the 275th day of the king's 25th year.",
+    "body": "The temple's best birthday comes from its highest point. An inscription says that on the 275th day of his 25th year, Rajaraja gave a copper pot for the top of the tower. It weighed 3,083 palas and was covered with gold weighing 2,926.5 kalanju. Historians take this as the moment of consecration, and Branfoot gives the modern date as 22 April 1010. The actual start of construction is not recorded, so this gift is the firmest date the building gives us. The pot you see today still receives holy water when the temple is reconsecrated.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 1, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-1"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "Consecration of Thanjavur's Big Temple performed, Matters India (from The Hindu), 5 February 2020",
+        "url": "https://mattersindia.com/2020/02/consecration-of-thanjavurs-big-temple-performed"
+      }
+    ]
+  },
+  {
+    "id": "capstone",
+    "title": "The famous 80-ton stone",
+    "place": "Domed crown (shikhara) and the square platform beneath it, top of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "The claim that the crown is one 80-ton block is repeated everywhere, but it does not hold up well.",
+    "body": "You will often hear that the dome is a single 80-ton stone. Look closely at the sources and the claim wobbles. Balasubrahmanyam gave the 80 tons to a square slab below the dome and only 25 tons to the dome itself. The Archaeological Survey's guide reports 81.284 tonnes for the dome, which is simply 80 long tons converted to metric. In 1876 Fergusson wrote only that it was said to be one stone. Branfoot states that the capping stone is made of several pieces, not one. Even then, lifting such weights this high was an extraordinary feat.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): The Central Shrine",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210432.html"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      },
+      {
+        "title": "James Fergusson, History of Indian and Eastern Architecture (1876), pp. 343-345",
+        "url": "https://archive.org/details/historyindianan03ferggoog"
+      }
+    ]
+  },
+  {
+    "id": "ramp",
+    "title": "How did they lift it?",
+    "place": "North side of the main tower, looking up its full height",
+    "stopId": "vimana-exterior",
+    "summary": "A long earthen ramp from Sarapallam is a tradition, not an excavated fact.",
+    "body": "The best-known answer is a gigantic ramp starting at Sarapallam, a village about 6.4 kilometres away. The Archaeological Survey's guidebook reports this as a popular belief, and supporters point to the village's name, which can be read as scaffold hollow. Raising stones along some kind of earthen slope is quite plausible, and scholars have proposed it. But we found no published excavation of the ramp and no inscription describing it. If the crown was built from several pieces, the builders also had less need for one enormous ramp. The method remains unknown.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      },
+      {
+        "title": "Brihadeeswara temple article recording the Nandi traditions, Sanskriti Magazine",
+        "url": "https://www.sanskritimagazine.com/?p=42042"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Ganapati and mural paintings",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210438.html"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      }
+    ]
+  },
+  {
+    "id": "no-shadow",
+    "title": "Yes, the tower has a shadow",
+    "place": "Courtyard paving north of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "The tower's shadow does reach the ground for much of the year, as simple geometry shows.",
+    "body": "A popular story says the great tower never casts a shadow on the ground. It does. A press article reports that a local architect and engineer photographed it to settle the matter, and simple geometry agrees. At midday in December the sun stands well to the south, and the shadow of a tower this tall stretches roughly 40 metres north of its centre, far past the edge of the base. There is one grain of truth. Around midsummer noon the sun is so high that the shadow of the tip falls within the tower's own wide base. Visit at another hour and you can stand in the shade.",
+    "status": "legend",
+    "sources": [
+      {
+        "title": "Big Temple Shadow, two-page press article reproduced on Scribd (date not shown)",
+        "url": "https://www.scribd.com/doc/59723532/Big-Temple-Shadow"
+      }
+    ]
+  },
+  {
+    "id": "european-figure",
+    "title": "The European on the tower",
+    "place": "Upper part of the north face of the main tower; exact tier to be confirmed from photographs",
+    "stopId": "vimana-exterior",
+    "summary": "A figure said to be European has inspired tales of prophecy and of a Danish builder.",
+    "body": "By the early 1900s visitors were being shown a figure on the tower that looked European. In a book of 1913 Edgar Thurston recorded two local explanations: that it foretold the arrival of the British, or that it portrayed a Dane who helped to build the temple. A Danish builder makes no sense for a tower consecrated in 1010, and a prophecy cannot be tested. A likelier idea is that the figure belongs to later repairs, since the Nayakas mended the tower and plaster figures were added to the gateways in the 17th century. That is our inference, not a proven date. We found no study that settles its date or who it shows.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "Edgar Thurston, The Madras Presidency (Provincial Geographies of India, vol. 3), p. 274, Wikisource",
+        "url": "https://en.wikisource.org/wiki/Page:Provincial_geographies_of_India_(Volume_3).djvu/274"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 73",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p84.pdf"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Inner Gopuram",
+        "url": "https://ignca.gov.in/brhadisvaratemple/INNER_%20GOPURAM/images/Des_IG.html"
+      }
+    ]
+  },
+  {
+    "id": "granite",
+    "title": "Granite from far away",
+    "place": "Lower wall and base mouldings of the main tower, south side",
+    "stopId": "vimana-exterior",
+    "summary": "There is no granite in the delta, so every block had to be brought in.",
+    "body": "Thanjavur stands on river mud, with no building stone nearby. Branfoot cites an estimate of about 130,000 tons of granite for the whole temple, around 40 times what an ordinary Chola shrine needed. The blocks were laid in level courses without mortar. Where did they come from? The usual answer is the country around Tiruchirappalli, about 45 to 50 kilometres upstream, and one named candidate is a hill called Mammalai. Branfoot says the stone travelled by water. We found no scientific study matching the blocks to a quarry, so the exact source is still an informed guess.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Rajarajesvaram",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210430.html"
+      }
+    ]
+  },
+  {
+    "id": "niche-gods",
+    "title": "Many faces of Shiva",
+    "place": "Two rows of niches on the south, west and north walls of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "The lower niches show many forms of Shiva; the upper row repeats just one.",
+    "body": "Walk around the tower and the lower niches change like scenes in a play. On the south are Shiva as wandering beggar, destroyer of death and lord of dance. The west has Harihara, half Shiva and half Vishnu, and Shiva emerging from a pillar of fire. The north has Ardhanarishvara, half man and half woman. The upper row does something different. It shows Shiva as the archer Tripurantaka again and again: Branfoot counts 34 such figures and Shankar about 30. That repetition may have been a message from a king who liked to be seen as a conqueror.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): The Central Shrine",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210432.html"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      },
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      }
+    ]
+  },
+  {
+    "id": "jewel-accounts",
+    "title": "Every pearl counted",
+    "place": "Long inscriptions on the base of the main tower and the adjoining hall",
+    "stopId": "vimana-exterior",
+    "summary": "The temple recorded jewels by weight, value and even the threads left out of the weighing.",
+    "body": "The base of the temple is wrapped in what amounts to an inventory. Jewels are listed one by one, with their weight, their price and the number of pearls on each string. Pearls are sorted into types such as round, roundish, polished and small. The scribes even state what was on the scale: lac filling included, threads and copper nails excluded. Gold was weighed with a standard stone named after the dancing Shiva. Records this exact made theft harder and cheating easier to spot, and they give historians a rare look at the wealth of a Chola temple.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 1, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-1"
+      },
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Mandapa",
+        "url": "https://ignca.gov.in/brhadisvaratemple/MANDAPA/images/Des_M.html"
+      }
+    ]
+  },
+  {
+    "id": "conservation",
+    "title": "Keeping a thousand-year-old tower dry",
+    "place": "Brick-paved courtyard beside the south wall of the main tower",
+    "stopId": "vimana-exterior",
+    "summary": "Plants, rainwater, lamp smoke and oil are the everyday enemies of the monument.",
+    "body": "Much of the conservation here is quiet housekeeping. The Archaeological Survey has removed plants from the towers, sealed leaks, reopened old drains and cleaned the stone. In 2018 worn courtyard bricks were being replaced with specially made ones in lime mortar, because water was soaking down towards the foundations. Oil lamps lit by worshippers posed another problem, since smoke and spilled oil harm carvings, so set places were provided for them. A 2026 report describes new work on the overgrown rampart. Even cleaning needs care, as an official has warned that chemicals may damage the stone.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 75",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p86.pdf"
+      },
+      {
+        "title": "Bricks relaid in traditional way at Big Temple, DT Next, August 2018",
+        "url": "https://www.dtnext.in/news/tamilnadu/bricks-relaid-in-traditional-way-at-big-temple"
+      },
+      {
+        "title": "Summary of The Hindu report on the ASI rampart work, ClarityUPSC, 2026 (secondary)",
+        "url": "https://clarityupsc.com/news/article/brihadiswara-temple-rs-59-lakh-asi-work-to-protect-the-rampart-4492"
+      }
+    ]
+  },
+  {
+    "id": "subrahmanya-shrine",
+    "title": "A jewel box beside the giant",
+    "place": "Subrahmanya shrine, north-west part of the courtyard",
+    "stopId": "subrahmanya",
+    "summary": "This finely carved Nayaka shrine was added some 600 years after the main temple.",
+    "body": "After the massive tower, this shrine feels like jewellery. It was built for Subrahmanya, also called Murugan or Karttikeya, by the Nayaka rulers of Thanjavur. Sources place it in the 16th or the 17th century. Thin columns, crisp mouldings and small figures cover almost every surface. In 1876 James Fergusson called it as exquisite a piece of decorative architecture as could be found in southern India. The six-faced god is worshipped inside. The hall in front was once open at the sides and holds painted portraits of the Maratha rulers, made around 1855, starting with Shivaji the Great.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Subrahmanya Shrine",
+        "url": "https://ignca.gov.in/brhadisvaratemple/SUBRAHMANYA/images/Des_SS.html"
+      },
+      {
+        "title": "James Fergusson, History of Indian and Eastern Architecture (1876), pp. 343-345",
+        "url": "https://archive.org/details/historyindianan03ferggoog"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      },
+      {
+        "title": "C. Sivaramamurti, The Great Chola Temples (Archaeological Survey of India, 2007)",
+        "url": "https://archive.org/details/greatcholatemple00siva"
+      }
+    ]
+  },
+  {
+    "id": "amman-shrine",
+    "title": "A home for the goddess",
+    "place": "Amman (Brihannayaki) shrine, north side of the courtyard near the Nandi pavilion, facing south",
+    "stopId": "amman",
+    "summary": "The goddess's separate temple came at least two centuries after Rajaraja's.",
+    "body": "Rajaraja's plan did not include a large separate temple for the goddess. That fashion spread later. This one was founded by a Pandya king, and its first name was Ulagamulududaiya Nachiyar, the Lady of the Whole World. Most books say the 13th century, but one study of its inscriptions prefers about 1400. Front halls were added later, and repairs followed under Serfoji II. Look for the carved wooden doors with dancers and musicians, and for ceiling paintings of the goddess defeating demons. Inscriptions show that an earlier, smaller goddess shrine stood within the cloister.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Amman Shrine",
+        "url": "https://ignca.gov.in/brhadisvaratemple/AMMAN%20_SHRINE/images/Des_As.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Amman shrine",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210437.html"
+      },
+      {
+        "title": "Notes on Certain Aspects of Brihadisvara Temple, Sahapedia",
+        "url": "https://www.sahapedia.org/notes-certain-aspects-of-brihadisvara-temple"
+      },
+      {
+        "title": "Bindu S. Shankar, Dance Imagery in South Indian Temples (PhD, Ohio State University, 2004)",
+        "url": "https://angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf"
+      }
+    ]
+  },
+  {
+    "id": "chandikeshwara-shrine",
+    "title": "The steward beside the shrine",
+    "place": "Small Chandikeshwara shrine, close to the north wall of the main tower",
+    "stopId": "chandikeshwara",
+    "summary": "This is the one small shrine that survives from Rajaraja's original plan.",
+    "body": "Chandikeshwara is the devoted follower who acts as steward of Shiva's property, so his shrine traditionally stands to the north of the sanctum. This one is easy to miss beside the giant tower, but it is special: among the free-standing small shrines in the courtyard, it is the only one from Rajaraja's own time. Its walls carry important inscriptions. One describes a crown and nine girdles made for the main god, using gold and pearls, and corals bought with gold taken in war. It suits the job. The temple's accountant-saint has the accounts written on his walls.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Candikesvara Shrine",
+        "url": "https://ignca.gov.in/brhadisvaratemple/CANDIKESVARAV/images/Des_Cs.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      }
+    ]
+  },
+  {
+    "id": "two-ganeshas",
+    "title": "Two homes for Ganesha",
+    "place": "Ganesha shrine in the south-west of the courtyard; the older one is a cell in the west cloister just behind",
+    "stopId": "ganesha",
+    "summary": "The free-standing shrine is Maratha work, while the older Ganesha belonged to the cloister.",
+    "body": "The separate Ganesha temple in this corner was built around 1800 under the Maratha ruler Serfoji II. Ganesha was here long before that. A cell in the western cloister belonged to the Ganesha of Rajaraja's time, and inscriptions on nearby niches and pillars record gifts to him. In one arrangement, 360 gold coins were lent out at interest to buy plantains for his daily offering. The stone figure now in that cell seems to be a replacement. Balasubrahmanyam reported that the majestic original had been moved to the southern cloister for safekeeping.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "IGNCA Brihadishvara Temple: Ganesa Shrine",
+        "url": "https://ignca.gov.in/brhadisvaratemple/GANESA_%20SHRINE/images/Des_GS.html"
+      },
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      }
+    ]
+  },
+  {
+    "id": "maratha-inscription",
+    "title": "A family history on the wall",
+    "place": "South-west part of the enclosure wall, near the Ganesha shrine",
+    "stopId": "ganesha",
+    "summary": "Serfoji II had the story of the Bhonsle dynasty carved here in Marathi.",
+    "body": "Eight centuries after Rajaraja, another ruler used these walls to tell his story. Serfoji II, the Maratha king of Thanjavur, commissioned a long Marathi inscription on the history of his family, the Bhonsles, and placed it on the south-western wall. The state archaeology department counts it among the important Marathi inscriptions of Tamil Nadu. You may read that it is the longest inscription in the world. We found no careful comparison behind that claim. It is safer to call it one of the longest historical inscriptions, and a reminder that Thanjavur was a Marathi-speaking court.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Serfoji II, Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Serfoji_II"
+      },
+      {
+        "title": "Inscriptions in Marathi, Tamil Nadu Department of Archaeology",
+        "url": "https://www.tnarch.gov.in/taxonomy/term/106"
+      }
+    ]
+  },
+  {
+    "id": "varahi-shrine",
+    "title": "The last of seven mothers",
+    "place": "Small Varahi shrine in the southern part of the courtyard",
+    "stopId": "varahi",
+    "summary": "A broken Chola-period goddess survives in a small modern shrine that is now very popular.",
+    "body": "Varahi, the boar-faced goddess, is one of the Seven Mothers. Rajaraja's temple had a shrine for all seven. In 1975 Balasubrahmanyam reported that only the broken upper half of Varahi remained, housed in a small modern brick and cement room near a well. So the image may be very old, but the building is not. Today people often say Rajaraja prayed to Varahi before every war. That is a cherished devotional tradition, and we found no inscription to support it. Her popularity now is real enough, and this modest shrine draws steady crowds.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      },
+      {
+        "title": "Goddess Varahi Temple Inside Brihadeeswarar Temple, Hindu Blog, 2026 (cited for the devotional tradition only)",
+        "url": "https://www.hindu-blog.com/2026/06/goddess-varahi-temple-inside.html"
+      }
+    ]
+  },
+  {
+    "id": "cloister-builder",
+    "title": "The general who built the cloister",
+    "place": "South cloister, inscribed pillar; the double colonnade runs around all four sides",
+    "stopId": "cloister",
+    "summary": "An inscription credits the enclosure to Rajaraja's army commander, Krishnan Raman.",
+    "body": "The covered walk around the courtyard has a named builder. A pillar in the southern range says that Rajaraja ordered it and that his general, Krishnan Raman, had it built. It once had two storeys, but most of the upper level has gone. Along it are small shrines, 36 by IGNCA's count. Some belonged to the guardians of the directions, and copper pots for the tops of their roofs were given by the royal priest, Ishana Shiva. Rows of lingas fill many cells today. Stone bulls sit along the top of the outer wall.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 2, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-2"
+      },
+      {
+        "title": "IGNCA Brihadishvara Temple: Enclosure",
+        "url": "https://ignca.gov.in/brhadisvaratemple/ENCLOSURE/images/Des_Ec.html"
+      },
+      {
+        "title": "S. R. Balasubrahmanyam, Middle Chola Temples (1975): Mahamandapa, Nandi, enclosure",
+        "url": "https://www.wisdomlib.org/south-asia/book/middle-chola-temples/d/doc210434.html"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      }
+    ]
+  },
+  {
+    "id": "four-hundred-dancers",
+    "title": "Four hundred dancers, named one by one",
+    "place": "Outer face of the north enclosure wall, inscription no. 66",
+    "stopId": "cloister",
+    "summary": "One inscription names 400 women moved here from other temples, with a share of grain for each.",
+    "body": "This inscription is a staff list from about 1014. It names 400 temple women, whom scholars identify as dancers, and says which temple each one came from. They were settled in streets near the temple, and each received a share set at 100 kalam of unhusked rice a year. The list goes on to dance masters, musicians, accountants, lamp lighters, potters, tailors and an astrologer. A neighbouring record adds 48 singers of Tamil hymns and two drummers. We know these people's names, though not how freely they came: the king transferred them by order.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 3, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-3"
+      },
+      {
+        "title": "Crispin Branfoot (SOAS), The Great Chola Temples, Sahapedia",
+        "url": "https://sahapedia.org/the-chola-temples"
+      }
+    ]
+  },
+  {
+    "id": "master-carpenter",
+    "title": "A builder with a name",
+    "place": "Outer face of the north enclosure wall, near the end of inscription no. 66",
+    "stopId": "cloister",
+    "summary": "The staff list names a master carpenter who carried the king's own name as a title.",
+    "body": "Great buildings rarely tell us who made them. Near the end of the long staff list is Viracholan Kunjaramallan, called Rajaraja Perundachan, or the great carpenter of Rajaraja. He and two helpers shared three portions of grain, and two more carpenters follow. Many modern accounts call him the architect of the temple. That may well be right, since a title taken from the king was a high honour. But the inscription lists him among the temple's staff as a master carpenter. It does not say in so many words that he designed the tower.",
+    "status": "debated",
+    "sources": [
+      {
+        "title": "South Indian Inscriptions vol. II part 3, ed. E. Hultzsch (DHARMA edition)",
+        "url": "https://dharmalekha.info/south-indian-inscriptions/02-3"
+      },
+      {
+        "title": "Prof. V. Selvakumar, Brihadeesvara Temple, Thanjavur, Google Arts & Culture",
+        "url": "https://artsandculture.google.com/story/brihadeesvara-temple-thanjavur-friends-of-heritage-sites/HgWhnVO44mWnIw?hl=en"
+      }
+    ]
+  },
+  {
+    "id": "living-festivals",
+    "title": "A birthday party for a king",
+    "place": "Open courtyard between the cloister and the main tower",
+    "stopId": "cloister",
+    "summary": "Every autumn Thanjavur celebrates Rajaraja's birth star with processions, music and dance.",
+    "body": "The temple's busiest days mix worship and local pride. Sadaya Vizha marks Rajaraja's birth star in the Tamil month of Aippasi, around October or November. In 2025 it included 400 dancers, an elephant carrying the Tamil hymns in procession, and the bathing of the linga with 48 substances. Every fortnight, the pradosham ritual for Nandi draws large crowds, and officials have described it using nearly 1,000 litres of milk. These gatherings grew sharply in recent decades. In the past, one conservator writes, annual festivals here had become little more than a formality.",
+    "status": "documented",
+    "sources": [
+      {
+        "title": "Special events mark Sadaya Vizha at Big Temple, DT Next, 1 November 2025",
+        "url": "https://www.dtnext.in/news/tamilnadu/special-events-mark-sadaya-vizha-at-big-temple-851544"
+      },
+      {
+        "title": "Special abhishekam marks Sadhaya Vizha, DT Next, 2022",
+        "url": "https://www.dtnext.in/news/tamilnadu/spl-abhishekam-rituals-mark-sadhaya-vizha-of-raja-raja-cholan"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 76",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p87.pdf"
+      },
+      {
+        "title": "S. Badhreenath (ASI), Strategies for Sustaining Thousand-Year-Old Monuments in India, p. 77",
+        "url": "https://people.utm.my/lylai/wp-content/uploads/sites/630/2018/06/p88.pdf"
+      }
+    ]
+  }
+]
