@@ -1,0 +1,9 @@
+# TIERS: new information
+docs/research/tower-front.md was updated from November 2026 photos, now in reference/downloads/step3b/ (CC BY). For you: vimana-west-full-base.jpg and vimana-south-wall-dakshinamurti.jpg show all 13 tiers; east-front-nandi-view-tiers.jpg shows the EAST face, which is special: across tiers 2-3 a very large horseshoe arch with a seated figure above it and rows of small standing figures on both sides, all on one swelling plastered mass. This is what visitors see from Nandi, so spend detail there. Another worker (EAST FRONT) builds the orange front wall below it (inner hall, up to the foot of the tower). Read the updated study, include this, and finish as briefed.
+
+## Review of your pass 3 (coordinator)
+The whole face is very good: outline, tier rhythm and corner pavilions are accepted. Correct these before you report:
+1. The big arches on tiers 2-3 look like fur collars round a hole. In step3/tower-tier.jpg each one is a SOLID fan, wide and low like a kidney or an open peacock tail: about 1.9 times as wide as tall, with a flat lower edge that curls in at both ends. Its whole face is covered in rows of small round leaf bumps around a small central boss, with a scalloped edge and a lion face with two big round eyes on top. No opening and no separate smaller arch inside. The centre one is only about a quarter as wide as the tier, not wider than its own pavilion.
+2. The same fan, smaller, tops nearly every pavilion on the upper tiers. It is what gives the real tower its texture. The narrow tombstone-shaped arches should become this wide, low fan, sitting on top of the pavilion roof, not on its wall.
+3. Tier 2 beside the window: a sloping roof with a scale pattern left and right, large leaf scrolls at its ends, and small seated figures. Shallow, simple shapes are enough.
+Stay within your triangle budget: spend on the lower four tiers and simplify above. In your final report, put TIERS2 in the summary line.

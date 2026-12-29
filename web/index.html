@@ -22,7 +22,10 @@
           <dt>Click the ground</dt><dd>stroll there</dd>
           <dt>Pinch</dt><dd>look closer</dd>
           <dt>Glowing dots</dt><dd>read more</dd>
+          <dt>[ and ] keys, or &minus; +</dt><dd>walk slower or faster</dd>
+          <dt>Tour</dt><dd>be walked round; pause any time</dd>
         </dl>
+        <progress id="load" max="1" value="0" aria-label="Loading"></progress>
         <button id="begin" class="primary" disabled>Loading&hellip;</button>
       </div>
     </div>
@@ -39,12 +42,38 @@
       <nav id="tour" aria-label="Guided tour">
         <button id="prev" aria-label="Previous stop">&#8592;</button>
         <span id="stop-title" aria-live="polite">Entrance</span>
+        <button id="play" aria-label="Start the guided tour">Tour &#9654;&#xFE0E;</button>
         <button id="next" aria-label="Next stop">&#8594;</button>
       </nav>
+      <div id="speed" role="group" aria-label="Walk speed">
+        <button id="speed-down" aria-label="Walk slower" title="Walk slower ( [ )">&minus;</button>
+        <span class="speed-label" aria-hidden="true">Speed</span>
+        <output id="speed-value" aria-live="polite"></output>
+        <button id="speed-up" aria-label="Walk faster" title="Walk faster ( ] )">+</button>
+      </div>
       <div id="map" aria-label="Map"></div>
-      <button id="settings-toggle" aria-expanded="false" aria-controls="settings">Settings</button>
+      <aside id="hint" hidden aria-label="Trackpad controls">
+        <button id="hint-close" aria-label="Dismiss controls hint">&#10005;</button>
+        <dl>
+          <dt>Walk</dt><dd>Two fingers up or down</dd>
+          <dt>Look</dt><dd>Click and drag</dd>
+          <dt>Tour</dt><dd>Click Tour below</dd>
+        </dl>
+      </aside>
+      <div id="corner">
+        <button id="sound-toggle" aria-label="Mute sound" title="Mute sound">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            <path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11" />
+            <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
+        <button id="credits-toggle" aria-expanded="false" aria-controls="credits">Credits</button>
+        <button id="settings-toggle" aria-expanded="false" aria-controls="settings">Settings</button>
+      </div>
       <form id="settings" hidden aria-label="Settings">
         <label>Walk speed <input id="set-speed" type="range" min="0.5" max="2" step="0.1" /></label>
+        <label>Sound volume <input id="set-volume" type="range" min="0" max="1" step="0.05" /></label>
         <label>Look sensitivity <input id="set-look" type="range" min="0.4" max="2" step="0.1" /></label>
         <label class="check"><input id="set-invert" type="checkbox" /> Invert scroll</label>
         <label class="check"><input id="set-motion" type="checkbox" /> Reduced motion</label>
@@ -59,6 +88,15 @@
           <p id="panel-confidence" class="note"></p>
           <h3 id="panel-sources-heading">Sources</h3>
           <ul id="panel-sources"></ul>
+        </div>
+      </aside>
+      <aside id="credits" hidden role="dialog" aria-labelledby="credits-title">
+        <button id="credits-close" aria-label="Close credits">&#10005;</button>
+        <div class="panel-scroll">
+          <h2 id="credits-title">Credits</h2>
+          <p class="lede">Measured: published temple dimensions and OpenStreetMap footprints. Guessed: photo-estimated heights, carvings, unseen interiors, trees, and coded sound.</p>
+          <ul id="credits-list"></ul>
+          <div id="credits-note" class="note"></div>
         </div>
       </aside>
     </div>

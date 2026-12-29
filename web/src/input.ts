@@ -7,6 +7,7 @@ export interface InputHandlers {
   swipe(dx: number, dy: number): void;
   pinch(deltaY: number): void;
   keys: Set<string>;
+  speed(direction: -1 | 1): void;
   escape(): void;
 }
 
@@ -46,7 +47,7 @@ export function bindInput(canvas: HTMLCanvasElement, on: InputHandlers): void {
   window.addEventListener(
     'wheel',
     (e) => {
-      const inPanel = e.target instanceof Element && e.target.closest('#panel, #settings, .screen') !== null;
+      const inPanel = e.target instanceof Element && e.target.closest('#panel, #credits, #settings, .screen') !== null;
       if (inPanel && !e.ctrlKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
       e.preventDefault();
       if (inPanel || !on.active()) return;
@@ -76,9 +77,15 @@ export function bindInput(canvas: HTMLCanvasElement, on: InputHandlers): void {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') on.escape();
-    if (e.metaKey || e.ctrlKey || e.altKey || !on.active() || !MOVE_KEYS.has(e.code)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || !on.active()) return;
+    if (e.code === 'BracketLeft' || e.code === 'BracketRight') {
+      e.preventDefault();
+      on.speed(e.code === 'BracketLeft' ? -1 : 1);
+      return;
+    }
+    if (!MOVE_KEYS.has(e.code)) return;
     // Arrows belong to sliders and to scrolling a panel when one of those has focus.
-    if (e.target instanceof Element && e.target.closest('#panel, #settings')) return;
+    if (e.target instanceof Element && e.target.closest('#panel, #credits, #settings')) return;
     e.preventDefault();
     on.keys.add(e.code);
   });

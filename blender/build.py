@@ -16,8 +16,8 @@ from lib.context import Context  # noqa: E402
 from lib.dims import Dims  # noqa: E402
 
 # Each module has build(ctx). Later phases replace one at a time.
-BUILDINGS = ["ground", "fort", "gopurams", "enclosure", "court", "base", "porch", "mahamandapa",
-             "ardhamandapa", "vimana", "tower", "sanctum", "shrines"]
+BUILDINGS = ["ground", "fort", "gopurams", "enclosure", "court", "nandi_pavilion", "nandi_bull", "base", "porch", "mahamandapa",
+             "ardhamandapa", "vimana", "passage", "gallery", "tower", "tower_crown", "sanctum", "shrines", "trees"]
 
 
 def main():

@@ -37,8 +37,13 @@ The browser test builds its own fixtures in `tests/.fixtures/`, so it works what
 | click the ground | stroll there |
 | pinch | zoom the field of view |
 | glowing dot | open its notes (Escape closes) |
+| speed control (&minus; 2x +) | walk slower or faster, 0.5x to 5x |
+| Credits button | sources and licences (Escape closes) |
 
-Keyboard, optional: W/S or up/down walk, A/D step sideways, left/right arrows turn, Shift walks faster.
+Keyboard, optional: W/S or up/down walk, A/D step sideways, left/right arrows turn, Shift walks faster,
+`[` and `]` change the walking speed.
+Speed is a multiple of the original pace (default 2x), also on a slider in Settings. It applies to swipes,
+keys, click-to-stroll and the tour glide, and is remembered.
 Tab reaches markers, map stops and buttons.
 
 ## Assets
@@ -72,6 +77,7 @@ src/tourData.ts      tour.json types, validation, safe links
 src/coords.ts        Blender <-> three.js
 src/collision.ts     BVH, capsule body, straight-walk planning
 src/walker.ts        look, swipe, stroll, tour movement, speeds
+src/credits.ts       credit entries and the Credits panel
 src/motion.ts        swipe inertia
 src/input.ts         trackpad and keyboard events
 src/clickDrag.ts     click versus drag

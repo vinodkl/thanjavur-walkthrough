@@ -422,18 +422,8 @@
    "source": "photo_maratha",
    "note": "from photo proportion"
   },
-  "arch_width": {
-   "value": 3.8,
-   "confidence": "approximate",
-   "source": "photo_maratha",
-   "note": "photo proportion"
-  },
-  "arch_height": {
-   "value": 5.5,
-   "confidence": "approximate",
-   "source": "photo_maratha",
-   "note": "photo proportion"
-  }
+  "arch_width": {"value": 4.0, "confidence": "approximate", "source": "photo_cloister", "note": "outer arch against the 17.6 m face in ye007/ye008 (CC BY 4.0)"},
+  "arch_height": {"value": 9.2, "confidence": "approximate", "source": "photo_cloister", "note": "apex; the arch is about 2.3 times as high as wide in ye008"}
  },
  "keralantakan_gopuram": {
   "era": "chola",
@@ -504,15 +494,16 @@
   },
   "tier_heights": {
    "value": [
-    4.6,
-    3.6,
+    3.7,
     3.0,
-    2.6,
-    3.63
+    2.5,
+    2.1,
+    1.8,
+    4.33
    ],
    "confidence": "approximate",
-   "source": "estimate",
-   "note": "split of 17.43 m above the base; last includes barrel roof"
+   "source": "photo_keralantakan",
+   "note": "five storeys, then neck, barrel roof and finials; proportions from east-face photos on Commons"
   }
  },
  "space_between_gopurams": {
@@ -597,10 +588,10 @@
    "note": "photo ratio to plan width, +12% for set-back ridge; OSM tag 22 is unsourced"
   },
   "stone_base_top_z": {
-   "value": 9.0,
+   "value": 9.8,
    "confidence": "approximate",
    "source": "photo_rajarajan",
-   "note": "photo ratio"
+   "note": "east-face photo: the 5.49 m guardians fill the wall between the relief ledge and this cornice"
   },
   "upper_body_width": {
    "value": 20.6,
@@ -615,20 +606,21 @@
    "note": "photo ratio"
   },
   "passage_height": {
-   "value": 8.5,
+   "value": 7.6,
    "confidence": "approximate",
    "source": "photo_rajarajan",
-   "note": "photo ratio"
+   "note": "door head sits below the great cornice in east-face photos"
   },
   "tier_heights": {
    "value": [
-    4.6,
     3.0,
-    3.9
+    2.4,
+    1.9,
+    3.4
    ],
    "confidence": "approximate",
-   "source": "estimate",
-   "note": "split of 11.5 m; last includes barrel roof"
+   "source": "photo_rajarajan",
+   "note": "three storeys, then neck, barrel roof and finials; proportions from east-face photos on Commons"
   },
   "finials": {
    "value": 5,
@@ -690,12 +682,7 @@
    "source": "venkataraman1985",
    "note": "OSM 61.8"
   },
-  "wall_total_height": {
-   "value": 9.14,
-   "confidence": "measured",
-   "source": "venkataraman1985",
-   "note": "to outer coping"
-  },
+  "wall_total_height": {"value": 6.6, "confidence": "derived", "source": "photo_cloister", "note": "top of the coping the small Nandis sit on. Courtyard photos (col-09, rh19) show nothing above it, about 6-7 m; the published 9.14 m (venkataraman1985) is not visible from the court"},
   "wall_thickness": {
    "value": 1.5,
    "confidence": "approximate",
@@ -1023,6 +1010,17 @@
    "source": "estimate",
    "note": "4 x 4 grid, wider centre bay; offsets from pavilion centre on both axes"
   },
+  "pillar_grid_y_offsets": {
+   "value": [
+    -5.4,
+    -2.6,
+    2.6,
+    5.4
+   ],
+   "confidence": "approximate",
+   "source": "photo_nandi",
+   "note": "north-south pillar row offsets measured from pavilion-front.jpg to give ~4 m clear centre opening and ~1.2 m piers"
+  },
   "pillar_side": {
    "value": 0.7,
    "confidence": "approximate",
@@ -1106,15 +1104,16 @@
  "main_base": {
   "era": "chola",
   "upapitha_height": {
-   "value": 1.4,
-   "confidence": "measured",
-   "source": "venkataraman1985"
+   "value": 2.1,
+   "confidence": "approximate",
+   "source": "photo_step3b",
+   "note": "photo-matched split; printed (venkataraman1985) 1.40"
   },
   "adhishthana_height": {
-   "value": 3.58,
-   "confidence": "measured",
-   "source": "venkataraman1985",
-   "note": "Balasubrahmanyam 3.60"
+   "value": 2.88,
+   "confidence": "approximate",
+   "source": "photo_step3b",
+   "note": "photo-matched split; printed 3.58 (Balasubrahmanyam 3.60)"
   },
   "interior_floor_z": {
    "value": 4.98,
@@ -1358,16 +1357,16 @@
     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
    },
    "z_bottom": {
-    "value": 1.4,
-    "confidence": "measured",
-    "source": "venkataraman1985",
-    "note": "landing at upapitha top"
+    "value": 2.1,
+    "confidence": "approximate",
+    "source": "photo_step3b",
+    "note": "landing at upapitha top (printed base split puts it at 1.40)"
    },
    "risers": {
-    "value": 11,
+    "value": 9,
     "confidence": "approximate",
-    "source": "estimate",
-    "note": "about 10 lines on plan; 0.257 m each"
+    "source": "photo_step3b",
+    "note": "about 10 lines on plan; 0.237 m each with the photo-matched landing height"
    }
   },
   "mid_landing_y": {
@@ -1399,10 +1398,10 @@
     "note": "scaled off the published ground plan (1:72 original); scale fitted to six printed dimensions, scatter about 2%"
    },
    "risers": {
-    "value": 8,
+    "value": 10,
     "confidence": "approximate",
-    "source": "estimate",
-    "note": "9 or so lines on plan; 0.175 m each"
+    "source": "photo_step3b",
+    "note": "9 or so lines on plan; 0.21 m each with the photo-matched landing height"
    }
   }
  },
@@ -3666,10 +3665,10 @@
     "note": "unpublished"
    },
    "vimana_height": {
-    "value": 11.0,
+    "value": 17.0,
     "confidence": "approximate",
-    "source": "estimate",
-    "note": "one-tier; unpublished"
+    "source": "photo_shrines",
+    "note": "tower above the roof line 1.3 to 1.5 x the wall below it, measured on Commons File:Brihadisvara Temple of Thanjavur 09.jpg (CC BY-SA 3.0)"
    },
    "floor_z": {
     "value": 1.2,
@@ -3877,10 +3876,10 @@
     "note": "dome at west end"
    },
    "height": {
-    "value": 11.0,
+    "value": 12.5,
     "confidence": "approximate",
-    "source": "osm",
-    "note": "OSM tag"
+    "source": "photo_shrines",
+    "note": "judged from the proportions in Commons File:Brihadeeswarar Temple 04.jpg (B. Gagnon, CC BY-SA 3.0)"
    },
    "tiers": {
     "value": 3,
@@ -4025,6 +4024,14 @@
   }
  },
  "sources": {
+  "photo_shrines": {
+   "title": "Wikimedia Commons photographs of the small shrines, CC BY-SA (reference/downloads/step4/shrines/ and surroundings/s1/15.jpg)",
+   "url": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_of_Thanjavur_09.jpg"
+  },
+  "photo_step3b": {
+   "title": "Photos of the vimana base in reference/downloads/step3b/, scaled against people (docs/research/tower-front.md section 1)",
+   "url": ""
+  },
   "venkataraman1985": {
    "title": "B. Venkataraman, Rajarajesvaram: The Pinnacle of Chola Art (1985), text pp. 79-117 incl. fig. L2 and ground plan (p.115)",
    "url": "https://archive.org/details/flEe_rajarajesvaram-the-pinnacle-of-chola-art-by-b.-venkata-raman-mudgala-trust-madras"

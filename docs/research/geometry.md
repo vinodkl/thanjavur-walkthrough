@@ -59,8 +59,8 @@ There is a real doubt. V prints 36.5 m for the "pyramid". If that runs to the to
 
 | Part | Value |
 |---|---|
-| Lower base (upapitha) | 30.17 m square, 1.40 m high |
-| Upper base (adhishthana) | 26.21 m square, 3.58 m high |
+| Lower base (upapitha) | 30.17 m square, 2.10 m high (photo-matched; printed 1.40 m) |
+| Upper base (adhishthana) | 26.21 m square, 2.88 m high (photo-matched; printed 3.58 m) |
 | Outer wall face | 24.36 m square, 15.24 m high |
 | Outer wall inner face | 17.98 m |
 | Inner wall outer face | 14.63 m |
@@ -100,7 +100,7 @@ Front hall: Ganesha, Vishnu with consorts and Gajalakshmi on the south; Bhairava
 ## Halls and stairs
 
 - **Ardhamandapa.** Four pillars 0.88 m square. Side doors about 1.55 m clear, east door about 2.35 m (all scaled from the plan).
-- **Side stairs.** Two flights each side, with a landing at 1.40 m. The south door is Vikrama Cholan tiruvasal. V calls the north door Anukkan; B offers that only as a presumption.
+- **Side stairs.** Two flights each side, with a landing at 2.10 m (photo-matched base split; 1.40 m by the printed one). The south door is Vikrama Cholan tiruvasal. V calls the north door Anukkan; B offers that only as a presumption.
 - **Mahamandapa.** Six by six pillars (B). Walls are 11th century but the hall was left unfinished, collapsed in part and was closed later. No opened plan shows its inside, so the hall split, grid spacing and ceilings are estimates.
 - **Porch.** Two steps in plan, 17 m then 10 m wide (O). Floor about 4.5 m, estimated. Front stair 10.7 m long, 4.1 m wide, about 16 risers.
 - **Printed length conflict.** V and B say the whole platform is 54.86 m long. The vimana alone is 30.17 m, and OSM and the 1935 plan both show about 89 m overall. The figure matches the halls alone (54.3 m).

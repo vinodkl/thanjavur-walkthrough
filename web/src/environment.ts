@@ -4,6 +4,7 @@ import {
 } from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import type { CollisionWorld } from './collision.ts';
+import { createLamps } from './lamps.ts';
 
 const MAX_PIXEL_RATIO = 1.75;
 const SHADOW_HALF = 45; // metres either side of the visitor covered by the shadow map
@@ -12,9 +13,11 @@ const SHADOW_STEP = 8; // the shadow map is redrawn only when the visitor crosse
 const SUN = new Vector3(0.9, 0.29, 0.32).normalize();
 // Three situations, blended: open air, shade under an open-sided roof, and an enclosed interior.
 // fill and rim are shadowless lights that follow the view, so that forms in shade keep their edges.
-const OUTDOOR = { exposure: 0.7, sky: 2.0, fill: 0.85, rim: 0, lamp: 0 };
-const SHADE = { exposure: 0.95, sky: 2.3, fill: 1.4, rim: 0.4, lamp: 0 };
-const INDOOR = { exposure: 1.16, sky: 0.8, fill: 0.85, rim: 0.7, lamp: 3.4 };
+const OUTDOOR = { exposure: 0.72, sky: 3.05, fill: 1.0, rim: 0, lamp: 0 };
+const SHADE = { exposure: 1.08, sky: 2.3, fill: 1.4, rim: 0.4, lamp: 0 };
+const INDOOR = { exposure: 1.3, sky: 0.55, fill: 0.55, rim: 0.45, lamp: 1.4 }; // the rooms' own lamps do the rest
+// The sanctum, passages and gallery inside the tower: little fill, so that the lamps make pools of light.
+const CORE = { exposure: 1.3, sky: 0.24, fill: 0.2, rim: 0.2, lamp: 0.3 };
 type Mood = typeof OUTDOOR;
 
 export function createRenderer(canvas: HTMLCanvasElement): WebGLRenderer {
@@ -39,9 +42,9 @@ export function createEnvironment(scene: Scene, temple: Object3D, renderer: WebG
   u.cloudCoverage!.value = 0;
   u.showSunDisc!.value = 1;
   scene.add(sky);
-  scene.fog = new FogExp2(new Color('#cdbba6'), 0.0016); // light enough to see the tower across the 360 m site
+  scene.fog = new FogExp2(new Color('#c9bdae'), 0.0016); // light enough to see the tower across the 360 m site
 
-  const sun = new DirectionalLight('#ffdab5', 3.2);
+  const sun = new DirectionalLight('#ffe8d2', 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
   sun.shadow.radius = 2;
@@ -53,12 +56,14 @@ export function createEnvironment(scene: Scene, temple: Object3D, renderer: WebG
   sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
 
-  const hemisphere = new HemisphereLight('#c3d0e4', '#998877', OUTDOOR.sky);
-  const lamp = new PointLight('#ffb976', 0, 18, 1.4);
-  const fill = new DirectionalLight('#ffe4c4', OUTDOOR.fill); // from over the left shoulder
-  const rim = new DirectionalLight('#b4c2e2', 0); // grazing from the right
+  const hemisphere = new HemisphereLight('#d2dbe8', '#96918a', OUTDOOR.sky);
+  const lamp = new PointLight('#ffcb9c', 0, 18, 1.4);
+  const fill = new DirectionalLight('#eeeae6', OUTDOOR.fill); // from over the left shoulder
+  const rim = new DirectionalLight('#b4c6e6', 0); // grazing from the right
   scene.add(hemisphere, lamp, fill, fill.target, rim, rim.target);
   const offset = new Vector3();
+  const lamps = createLamps();
+  scene.add(lamps.group);
 
   temple.traverse((node) => {
     if (!(node instanceof Mesh)) return;
@@ -90,13 +95,19 @@ export function createEnvironment(scene: Scene, temple: Object3D, renderer: WebG
   };
 
   return {
+    /** Compiles the shaders with and without the room lamps, so that walking indoors does not stall. */
+    async prepare(camera: PerspectiveCamera): Promise<void> {
+      await renderer.compileAsync(scene, camera);
+      lamps.group.visible = false;
+      await renderer.compileAsync(scene, camera);
+    },
     get indoor() {
       return indoor;
     },
     get shade() {
       return shade;
     },
-    update(camera: PerspectiveCamera, world: CollisionWorld, dt: number): void {
+    update(camera: PerspectiveCamera, world: CollisionWorld, dt: number, still = false): void {
       const p = camera.position;
       const cell = new Vector3(Math.round(p.x / SHADOW_STEP) * SHADOW_STEP, 0, Math.round(p.z / SHADOW_STEP) * SHADOW_STEP);
       if (!cell.equals(shadowCell)) {
@@ -115,12 +126,15 @@ export function createEnvironment(scene: Scene, temple: Object3D, renderer: WebG
       }
       indoor = jumped ? indoorTarget : MathUtils.damp(indoor, indoorTarget, 1.8, dt);
       shade = jumped ? shadeTarget : MathUtils.damp(shade, shadeTarget, 1.8, dt);
-      const mix = (key: keyof Mood) => OUTDOOR[key] + (SHADE[key] - OUTDOOR[key]) * shade + (INDOOR[key] - OUTDOOR[key]) * indoor;
+      const core = MathUtils.clamp((13 - Math.max(Math.abs(p.x), Math.abs(p.z))) / 2, 0, 1);
+      const inside = (key: keyof Mood) => INDOOR[key] + (CORE[key] - INDOOR[key]) * core;
+      const mix = (key: keyof Mood) => OUTDOOR[key] + (SHADE[key] - OUTDOOR[key]) * shade + (inside(key) - OUTDOOR[key]) * indoor;
       renderer.toneMappingExposure = mix('exposure');
       hemisphere.intensity = mix('sky');
       fill.intensity = mix('fill');
       rim.intensity = mix('rim');
       lamp.intensity = mix('lamp');
+      lamps.update(p, Math.min(1, indoor + shade), dt, still);
 
       // Fill, rim and lamp keep their places relative to the viewer.
       fill.position.copy(p).add(offset.set(-0.7, 0.6, 0.45).applyQuaternion(camera.quaternion));

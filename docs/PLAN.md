@@ -2,7 +2,7 @@
 
 Browser walkthrough (trackpad only) of the temple as it stands today. Blender builds it, Three.js shows it.
 
-**Status (29 Dec 2026):** steps 1 and 2 are built. Waiting for the user's step 2 feedback before step 3 starts. New session: read `docs/HANDOFF.md` first.
+**Status (29 Dec 2026):** steps 3 to 6 are built and live, waiting for the user's review. Known limits are in `docs/briefs/final/STATUS.md`.
 
 ## User decisions
 - Browser viewer. Private, runs locally. Free tools only; ask before any paid service.
@@ -11,17 +11,17 @@ Browser walkthrough (trackpad only) of the temple as it stands today. Blender bu
 - Sculptures: effort by importance; AI-assisted pieces labelled as interpretations.
 - Only bundle media whose licence allows reuse; record attribution.
 - Early-morning light, English text, no narration at first.
-- Models: Opus for planning/research, Sonnet subagents for building.
+- Coordination: the main session (Opus) only coordinates. Sonnet subagents and Antigravity Neon sessions (opened with the superset CLI) do the research and building, in parallel; Hydrogen for small defined jobs. See `docs/HANDOFF.md`.
 
 ## Phases
 | Step | Status |
 |---|---|
 | 1. Research | Done: geometry, history, 40 highlights, media, materials, surroundings |
-| 2. Full-size greybox, whole route walkable | Built. **STOP: user review pending** |
-| 3. One finished area: Nandi + front of tower, with real textures and the trees, lawn and paving around them | Not started. **STOP for user review when done** |
-| 4. Exterior: gates, tower, shrines, cloister, canal, trees | Greybox only |
-| 5. Interior: halls, sanctum, painted passage, dance gallery | Greybox only |
-| 6. Finish: guided tour, sound, performance, credits | Highlights, map and basic tour are in |
+| 2. Full-size greybox, whole route walkable | Done. User: "looks good overall"; asked for faster, adjustable walking (done) |
+| 3. One finished area: Nandi + front of tower, with real textures and the trees, lawn and paving around them | Built and live (3a and 3b approved by the user; 3c waiting for review) |
+| 4. Exterior: gates, tower, shrines, cloister, canal, trees | Built and live, waiting for review |
+| 5. Interior: halls, sanctum, painted passage, dance gallery | Built and live, waiting for review |
+| 6. Finish: guided tour, sound, performance, credits | Built and live, waiting for review. Sound not yet listened to |
 | Later: 1010 CE toggle | Not started; objects carry `era` tags for it |
 
 ## Contract (all parts must follow)

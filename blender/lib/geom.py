@@ -14,19 +14,38 @@ class Mesh:
         self.verts = []
         self.faces = []
         self.mats = []
+        self.uvs = {}        # face index -> [(u, v), ...], one per corner; faces without an entry have no texture
+        self.smooth = set()  # indices of faces shaded smoothly
 
     def __bool__(self):
         return bool(self.faces)
 
-    def poly(self, pts, mat):
+    def poly(self, pts, mat, uv=None, smooth=False):
         """A face; points run counter-clockwise seen from the side it faces."""
         n = len(self.verts)
+        if uv is not None:
+            if len(uv) != len(pts):
+                raise ValueError("uv needs one pair per corner")
+            self.uvs[len(self.faces)] = [(float(u), float(v)) for u, v in uv]
+        if smooth:
+            self.smooth.add(len(self.faces))
         self.verts.extend(tuple(float(c) for c in p) for p in pts)
         self.faces.append(tuple(range(n, n + len(pts))))
         self.mats.append(mat)
 
+    def indexed(self, verts, faces, mat, smooth=True):
+        """Adds a surface whose faces share vertices, so that smooth shading works across them."""
+        n, f = len(self.verts), len(self.faces)
+        self.verts.extend(tuple(float(c) for c in p) for p in verts)
+        self.faces.extend(tuple(int(i) + n for i in face) for face in faces)
+        self.mats.extend([mat] * len(faces))
+        if smooth:
+            self.smooth.update(range(f, len(self.faces)))
+
     def extend(self, other):
-        n = len(self.verts)
+        n, f = len(self.verts), len(self.faces)
+        self.uvs.update((i + f, uv) for i, uv in other.uvs.items())
+        self.smooth.update(i + f for i in other.smooth)
         self.verts.extend(other.verts)
         self.faces.extend(tuple(i + n for i in f) for f in other.faces)
         self.mats.extend(other.mats)

@@ -1,5 +1,5 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
-import { Body, CollisionWorld, EYE_HEIGHT, planStraightWalk } from './collision.ts';
+import { Body, CollisionWorld, EYE_HEIGHT } from './collision.ts';
 import { yawTowards } from './coords.ts';
 import { Glide } from './motion.ts';
 import type { Settings } from './settings.ts';
@@ -14,7 +14,9 @@ const MAX_PITCH = MathUtils.degToRad(75);
 export const FOV = { min: 38, default: 65, max: 80 };
 
 export interface Pose { feet: Vector3; lookAt: Vector3 }
-interface Tour { path: Vector3[]; lengths: number[]; time: number; duration: number; yaw: number; pitch: number; done: () => void }
+const GUIDE_SPEED = 1.35; // metres a second at speed 1
+const LOOK_AHEAD = 3.5; // metres along the way that the eyes rest on
+interface Tour { path: Vector3[]; next: number; pace: number; stall: number; looked: number; arrived: boolean; yaw: number; pitch: number; done: () => void; stuck: () => void }
 
 /** Owns where the visitor is and where they look, and turns input into movement. */
 export class Walker {
@@ -28,12 +30,10 @@ export class Walker {
   private stall = 0;
   private tour: Tour | null = null;
   private eyeLag = 0;
-  private readonly world: CollisionWorld;
   private readonly camera: PerspectiveCamera;
   private readonly settings: Settings;
 
   constructor(world: CollisionWorld, camera: PerspectiveCamera, settings: Settings) {
-    this.world = world;
     this.camera = camera;
     this.settings = settings;
     this.body = new Body(world);
@@ -72,17 +72,23 @@ export class Walker {
     this.sync();
   }
 
-  /** Walks smoothly to a pose if a straight walk gets there; returns false if it cannot. */
-  glideTo(pose: Pose, done: () => void): boolean {
-    const path = planStraightWalk(this.world, this.body.feet, pose.feet);
-    if (!path) return false;
+  /**
+   * Walks along the points at a gentle pace, watching the way ahead, then turns to the pose's view.
+   * The body is moved as if by hand, so it cannot pass through anything; `stuck` is called if it cannot get on.
+   */
+  followPath(path: Vector3[], pose: Pose, done: () => void, stuck: () => void): void {
     this.halt();
-    const lengths = [0];
-    for (let i = 1; i < path.length; i++) lengths.push(lengths[i - 1]! + path[i]!.distanceTo(path[i - 1]!));
-    const distance = lengths.at(-1)!;
     const end = this.facing(path.at(-1)!, pose.lookAt);
-    this.tour = { path, lengths, time: 0, duration: MathUtils.clamp(distance / (STROLL_SPEED * 1.3), 0.8, 9), ...end, done };
-    return true;
+    this.tour = { path, next: 0, pace: 0, stall: 0, looked: 0, arrived: false, ...end, done, stuck };
+  }
+
+  get following(): boolean {
+    return this.tour !== null;
+  }
+
+  /** Stops following, leaving the visitor where they are. */
+  stopFollowing(): void {
+    this.tour = null;
   }
 
   strollTo(target: Vector3): void {
@@ -92,7 +98,8 @@ export class Walker {
   }
 
   drag(dx: number, dy: number): void {
-    this.tour = null;
+    // Looking round does not stop a guided walk; the eyes go back to the way ahead a little later.
+    if (this.tour) this.tour.looked = 2.5;
     this.turn.stop();
     const k = 0.0032 * this.settings.look * (this.camera.fov / FOV.default);
     this.yaw += dx * k;
@@ -152,8 +159,9 @@ export class Walker {
       let remaining = 0;
       if (target) {
         remaining = Math.hypot(target.x - body.feet.x, target.z - body.feet.z);
-        // Ease in over the last half metre.
-        const step = Math.min(remaining, STROLL_SPEED * this.settings.speed * Math.min(1, remaining / 0.5 + 0.25) * dt);
+        // Ease in over the last stretch, longer when walking faster.
+        const ease = 0.25 * Math.max(1, this.settings.speed);
+        const step = Math.min(remaining, STROLL_SPEED * this.settings.speed * Math.min(1, remaining / ease + 0.25) * dt);
         dx = remaining > 0 ? ((target.x - body.feet.x) / remaining) * step : 0;
         dz = remaining > 0 ? ((target.z - body.feet.z) / remaining) * step : 0;
       }
@@ -168,33 +176,65 @@ export class Walker {
     // Soften the camera over steps and kerbs; ramps are already smooth.
     const rise = body.feet.y - before;
     if (Math.abs(rise) < 0.4 && body.grounded) this.eyeLag -= rise;
-    this.eyeLag *= Math.exp(-dt / 0.08);
+    // Bounded, so a fast climb up a ramp does not leave the eye far behind.
+    this.eyeLag = MathUtils.clamp(this.eyeLag * Math.exp(-dt / 0.08), -0.35, 0.35);
     this.sync();
   }
 
   private follow(dt: number): void {
     const tour = this.tour!;
-    tour.time += dt;
-    const t = Math.min(1, tour.time / tour.duration);
-    const along = MathUtils.smootherstep(t, 0, 1) * tour.lengths.at(-1)!;
-    let i = 1;
-    while (i < tour.path.length - 1 && tour.lengths[i]! < along) i++;
-    const a = tour.path[i - 1]!;
-    const b = tour.path[i] ?? a;
-    const span = (tour.lengths[i] ?? 0) - tour.lengths[i - 1]!;
-    this.body.place(new Vector3().lerpVectors(a, b, span > 0 ? (along - tour.lengths[i - 1]!) / span : 1));
+    const { feet } = this.body;
+    const flat = (p: Vector3) => Math.hypot(p.x - feet.x, p.z - feet.z);
+    while (tour.next < tour.path.length - 1 && flat(tour.path[tour.next]!) < 0.25) tour.next++;
+    const goal = tour.path[tour.next]!;
+    const last = tour.next === tour.path.length - 1;
+    const distance = flat(goal);
+    if (!tour.arrived) {
+      let left = distance;
+      for (let i = tour.next + 1; i < tour.path.length; i++) left += tour.path[i]!.distanceTo(tour.path[i - 1]!);
+      // Sets off gently and slows down before arriving. Long open stretches are walked a little faster.
+      const top = GUIDE_SPEED * this.settings.speed * (left > 25 ? 1.5 : 1);
+      tour.pace = MathUtils.damp(tour.pace, Math.min(top, 0.4 + left * 0.9), 2.5, dt);
+      const step = Math.min(distance, tour.pace * dt);
+      if (distance > 1e-6) this.body.move(((goal.x - feet.x) / distance) * step, ((goal.z - feet.z) / distance) * step, dt);
+      tour.stall = distance - flat(goal) < step * 0.3 ? tour.stall + dt : 0;
+      if (tour.stall > 0.4 && last && distance < 0.6) tour.arrived = true; // something stands on the very spot
+      else if (tour.stall > 1.2) {
+        this.tour = null;
+        tour.stuck();
+        return;
+      }
+      tour.arrived = last && flat(goal) < 0.12;
+    }
 
-    // Face the way we walk, then settle on the stop's view over the last stretch.
-    const ahead = tour.path.at(-1)!;
-    const travelling = Math.hypot(ahead.x - this.body.feet.x, ahead.z - this.body.feet.z) > 0.5;
-    const arriving = t > 0.65 || !travelling;
-    const yaw = arriving ? tour.yaw : yawTowards(this.body.feet, ahead);
-    const k = 1 - Math.exp(-dt * 4);
-    this.yaw += Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw)) * k;
-    this.pitch += ((arriving ? tour.pitch : 0) - this.pitch) * k;
-    if (t >= 1) {
-      this.yaw = tour.yaw;
-      this.pitch = tour.pitch;
+    let yaw = tour.yaw;
+    let pitch = tour.pitch;
+    if (!tour.arrived) {
+      let room = LOOK_AHEAD;
+      const ahead = feet.clone();
+      for (let i = tour.next; i < tour.path.length && room > 0; i++) {
+        const span = ahead.distanceTo(tour.path[i]!);
+        ahead.lerp(tour.path[i]!, span > room ? room / span : 1);
+        room -= span;
+      }
+      const reach = flat(ahead);
+      if (reach > 0.2) {
+        yaw = yawTowards(feet, ahead);
+        pitch = MathUtils.clamp(Math.atan2(ahead.y - feet.y, reach), -0.4, 0.4);
+      } else {
+        yaw = this.yaw;
+        pitch = this.pitch;
+      }
+    }
+    tour.looked -= dt;
+    let off = 0;
+    if (tour.looked <= 0) {
+      const k = 1 - Math.exp(-dt * 2.2);
+      off = Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw));
+      this.yaw += MathUtils.clamp(off * k, -TURN_MAX_SPEED * dt, TURN_MAX_SPEED * dt);
+      this.pitch += (pitch - this.pitch) * k;
+    }
+    if (tour.arrived && (tour.looked > 0 || Math.abs(off) < 0.02)) {
       this.tour = null;
       tour.done();
     }

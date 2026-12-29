@@ -1,0 +1,7 @@
+# FIGURES: gate guardians, dance reliefs, passage sculptures
+Same generator, baked file and add() as before; keep existing names unchanged. Deliver in this order and announce nothing until each builds:
+1. `gate_guardian_left`, `gate_guardian_right`: the giant monolithic guardians on the outer face of the Rajarajan gate (find Commons photos): stance, leg over club, raised arms, fangs, high crown, much larger and more dynamic than the tower's. near about 9,000 triangles each. Needed by 17:20.
+2. `stucco_seated`, `stucco_standing`: 250-500 triangle figures for the stucco tiers of the gates. By 17:30.
+3. Dance reliefs for the upper gallery: 81 carved karana poses of a four-armed Shiva, standing on a low plinth. Make a posing function driven by a table of joint angles; 20-27 clearly different poses based on published karana descriptions/photos, mirrored or slightly varied to fill 81, near about 1,200 triangles. Provide `karana(mesh, index, place, h, mat)` for index 0-80. Label as interpretation. Remaining panels stay blank as on site.
+4. Passage sculptures: large seated/standing Shiva forms for the three sides of the lower passage (south Dakshinamurti/standing, west dancing, north seated goddess-type: check history.md/geometry.md for who is where), names `passage_south`, `passage_west`, `passage_north`, up to 9,000 each.
+Dignified, clothed, temple sculpture. Compare outlines with photos.

@@ -4,3 +4,9 @@ dist/
 *.blend1
 __pycache__/
 reference/downloads/
+# Comparison sheets that contain third-party photos: keep on this computer only
+docs/progress/update-4/nandi-sculpture.jpg
+docs/progress/update-5/nandi-round3.jpg
+docs/progress/update-5/nandi-round4.jpg
+web/test-results/
+web/playwright-report/

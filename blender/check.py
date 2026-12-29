@@ -5,6 +5,8 @@ Reads the GLB bytes itself, so it checks what the viewer will load. Run:
 """
 import json
 import struct
+import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -18,9 +20,20 @@ from lib.dims import Dims  # noqa: E402
 TOLERANCE = 0.02
 
 
+def squeeze(*args):
+    """Runs web/scripts/compress into a temporary file and returns the result's bytes."""
+    tool = Path(__file__).resolve().parent.parent / "web" / "scripts" / "compress"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "temple.glb"
+        subprocess.run([str(tool), *map(str, args), str(out)], check=True, stdout=subprocess.DEVNULL)
+        return out.read_bytes()
+
+
 def load(path):
     """name -> (extras, triangles[n,3,3] in Blender axes), plus the primitive count."""
     data = path.read_bytes()
+    if b"EXT_meshopt_compression" in data[:20 + struct.unpack_from("<I", data, 12)[0]]:
+        data = squeeze("--decode", path)
     magic, _, _ = struct.unpack_from("<III", data, 0)
     assert magic == 0x46546C67, "not a GLB"
     n = struct.unpack_from("<I", data, 12)[0]
@@ -36,8 +49,13 @@ def load(path):
         start = view.get("byteOffset", 0) + a.get("byteOffset", 0)
         return np.frombuffer(binary, dtype, a["count"] * width, start).reshape(-1, width)
 
-    out, primitives = {}, 0
+    out, primitives, counted = {}, 0, set()
     for node in doc["nodes"]:
+        if node.get("extras", {}).get("shared"):  # one mesh placed many times; it has a transform by design
+            if node["mesh"] not in counted:  # the viewer draws all copies in one call
+                counted.add(node["mesh"])
+                primitives += len(doc["meshes"][node["mesh"]]["primitives"])
+            continue
         assert not any(k in node for k in ("translation", "rotation", "scale", "matrix")), f"{node['name']}: transform not applied"
         tris = []
         for prim in doc["meshes"][node["mesh"]]["primitives"]:
@@ -100,16 +118,20 @@ def main():
 
     every = np.concatenate([t for _, t in objects.values()])
     row("total height", every[..., 2].max(), D.v("vimana_tower.total_height"))
-    row("vimana wall width E-W", span("vimana-walls", 0, (0, -10.95, 18.8), 40), D.v("vimana_walls.outer_width"))
-    row("vimana wall width N-S", span("vimana-walls", 1, (-10.95, 0, 18.8), 40), D.v("vimana_walls.outer_width"))
-    row("upapitha width", span("main-base", 1, (-5, 0, 0.7), 40), D.v("main_base.upapitha_width"))
-    row("adhishthana width", span("main-base", 1, (-5, 0, 3.5), 40), D.v("main_base.adhishthana_width"))
+    # plain wall of a corner bay, clear of the cornices, recesses and projecting bays
+    row("vimana wall width E-W", span("vimana-walls", 0, (0, -11.5, 15.0), 40), D.v("vimana_walls.outer_width"))
+    row("vimana wall width N-S", span("vimana-walls", 1, (-11.5, 0, 15.0), 40), D.v("vimana_walls.outer_width"))
+    # the foot course; higher up the dado and its upright strips stand back from the sourced width
+    row("upapitha width", span("main-base", 1, (-5, 0, 0.15), 40), D.v("main_base.upapitha_width"))
+    # the flat inscribed course of a corner bay, below the half-round moulding
+    row("adhishthana width", span("main-base", 1, (-11, 0, 3.0), 40), D.v("main_base.adhishthana_width"))
     row("sanctum width N-S", width("vimana-walls", (0, 0, 12), 1), D.v("sanctum.width"))
     row("sanctum width E-W", width("vimana-walls", (0, 0, 12), 0), D.v("sanctum.width"))
 
     encl = objects["enclosure-wall"][1]
-    w = -70 + hit(encl, (-200 + 130, 40, 4), (1, 0, 0))
-    e = 200 - hit(encl, (200, 40, 4), (-1, 0, 0))
+    # y 30 is plain wall face; the outer pilasters and niches stand 0.11 to 0.24 m proud of the sourced plan
+    w = -70 + hit(encl, (-70, 30, 4), (1, 0, 0))
+    e = 200 - hit(encl, (200, 30, 4), (-1, 0, 0))
     s = -80 + hit(encl, (30, -80, 4), (0, 1, 0))
     n = 80 - hit(encl, (30, 80, 4), (0, -1, 0))
     row("enclosure length E-W", e - w, D.v("enclosure.length_ew"))
@@ -150,11 +172,12 @@ def main():
 
     # the great hall stands on its base: rays just under its floor, between |y| 8.4 and 12.18, meet stone
     hall_x0, hall_x1 = D.v("mahamandapa.x_min"), D.v("mahamandapa.x_max")
+    # at z 4.9 the first stone is the base's top ledge, 0.34 m proud of the hall's end
     for side in (-1, 1):
         for y in (8.5, 10.3, 12.1):
-            row(f"base under hall west end {side * y:+.1f}", 18 + hit(every, (18, side * y, 4.9), (1, 0, 0)), hall_x0)
+            row(f"base under hall west end {side * y:+.1f}", 18 + hit(every, (18, side * y, 4.9), (1, 0, 0)), hall_x0 - 0.34)
     for x in (20.0, 45.0, 66.0):
-        row(f"hall base width at x {x:.0f}", span("main-base", 1, (x, 0, 3.5), 40), D.v("main_base.adhishthana_width"))
+        row(f"hall base width at x {x:.0f}", span("main-base", 1, (x, 0, 3.0), 40), D.v("main_base.adhishthana_width"))
 
     bad_tags = [n for n, (x, _) in objects.items()
                 if x.get("era") not in ("chola", "pandya", "nayaka", "maratha", "modern", "unknown")
@@ -166,11 +189,14 @@ def main():
         if not ok:
             print(f"FAIL floor under {name}: {got:.3f}, stop says {want:.3f}")
     print(f"stops and spawn on their floor within 5 cm: {sum(r[3] for r in floor_rows)}/{len(floor_rows)}")
-    size = (models / "temple.glb").stat().st_size
-    print(f"objects {len(objects)}, primitives (draw calls, main pass) {primitives}, triangles {len(every)}, temple.glb {size / 1e6:.2f} MB")
+    # the budget is for what visitors download: the compressed file, whether or not it has been compressed yet
+    path = models / "temple.glb"
+    plain = b"EXT_meshopt_compression" not in path.read_bytes()[:2_000_000]
+    size = len(squeeze(path)) if plain else path.stat().st_size
+    print(f"objects {len(objects)}, primitives (draw calls, main pass) {primitives}, triangles {len(every)}, temple.glb {size / 1e6:.2f} MB compressed")
     print(f"objects with missing or invalid tags: {bad_tags or 'none'}")
     failed = [r[0] for r in rows if not r[3]] + [r[0] for r in floor_rows if not r[3]] + bad_tags
-    if primitives >= 300 or size >= 40e6:
+    if primitives >= 300 or size >= 35e6:
         failed.append("budget")
     if failed:
         raise SystemExit(f"CHECK FAILED: {failed}")

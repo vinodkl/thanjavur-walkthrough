@@ -58,14 +58,14 @@
    "id": "nandi",
    "title": "Nandi",
    "position": [
-    111,
-    -1.5,
+    110,
+    -2.6,
     0.45
    ],
    "lookAt": [
-    118,
-    0,
-    4.0
+    117,
+    -0.2,
+    4.4
    ]
   },
   {
@@ -100,14 +100,14 @@
    "id": "painted-passage",
    "title": "Painted passage",
    "position": [
-    5.2,
-    -8.15,
+    -7.66,
+    -6.0,
     4.98
    ],
    "lookAt": [
-    -3,
-    -8.15,
-    6.6
+    -8.97,
+    -4.0,
+    6.7
    ]
   },
   {
@@ -139,6 +139,20 @@
    ]
   },
   {
+   "id": "ganesha",
+   "title": "Ganesha shrine",
+   "position": [
+    -22,
+    -24.2,
+    0
+   ],
+   "lookAt": [
+    -38,
+    -24.2,
+    4
+   ]
+  },
+  {
    "id": "subrahmanya",
    "title": "Subrahmanya shrine",
    "position": [
@@ -150,20 +164,6 @@
     -22,
     44.8,
     6
-   ]
-  },
-  {
-   "id": "amman",
-   "title": "Amman shrine",
-   "position": [
-    103,
-    2,
-    0.45
-   ],
-   "lookAt": [
-    103,
-    30,
-    4.5
    ]
   },
   {
@@ -181,17 +181,17 @@
    ]
   },
   {
-   "id": "ganesha",
-   "title": "Ganesha shrine",
+   "id": "amman",
+   "title": "Amman shrine",
    "position": [
-    -22,
-    -24.2,
-    0
+    103,
+    2,
+    0.45
    ],
    "lookAt": [
-    -38,
-    -24.2,
-    4
+    103,
+    30,
+    4.5
    ]
   },
   {

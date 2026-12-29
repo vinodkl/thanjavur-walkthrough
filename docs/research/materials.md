@@ -46,7 +46,7 @@ I took the median colour of a patch in 960-pixel previews and looked at every pa
 | Courtyard brick | Terracotta-coloured brick | `#926846` sun; `#715d53` soft; `#564431` | `#835f4b` | 0.85 | CC0: [double_brick_floor][double_brick_floor] |
 | Granite path | Large flags | `#838077` soft; `#946d4c` sun, mixed patch | `#878077` | 0.70 | CC0: [stone_pavers][stone_pavers] |
 | Finial | Gilded metal, tarnished | `#5f4522`, partly shaded | `#a8803c`, metal | 0.35-0.50 | CC0: [Metal034][Metal034], darkened |
-| Flagpole | Gold-coloured metal | `#cfba71` | `#c9a85a`, metal | 0.30 | CC0: [Metal034][Metal034] |
+| Flagpole | Polished hammered copper; darker rings and one mid-shaft sleeve; dark bronze cap over a brass-gold box | sunlit `#e09d78` | `#c27f5c`, metal | 0.34 | Plain materials; look-only reference [mast25][mast25], [mast37][mast37] |
 
 ## Licence and size of the main sources
 
@@ -78,7 +78,7 @@ These are **CC BY-SA**. A texture made from them must be shared under the same l
 
 - Every fort-wall photo found: [moat side][fort1], [east side][fort2], [south track][fort3].
 - [Cloister, February 2025][h619] (Rainer Halama) and the interior hall photos by Vinayaraj.
-- [Flagpole][mast] (Arivukkadal) and [Subrahmanya shrine][sub] (Vengolis).
+- [Subrahmanya shrine][sub] (Vengolis).
 
 No source chosen here is non-commercial. Several iNaturalist plant photos are CC BY-NC, so do not bundle them.
 
@@ -152,7 +152,7 @@ Block sizes are **approximate**. I judged them from photos against known buildin
 - **Brick:** small, dull red, laid flat, with many worn or replaced areas. It fades to orange-brown dust. The laying pattern is not clear in the previews; check a full-size photo first.
 - **Path:** long granite flags in rows, pale grey in soft light, with dusty joints.
 - **Finial:** described as gilded by Somasundaram in 1935. In the [2017 close-up][mk] it is dull brown-gold, with a lightning rod beside it.
-- **Flagpole:** bright yellow metal rings in a November 2017 photo. Whether it is gold plate or brass is unknown.
+- **Flagpole:** since a restoration after 2020, polished hammered copper with darker rings, one dark sleeve about mid-shaft, a dark bronze roofed cap over a small brass-gold box at the foot and brass trim below ([photo 25][mast25] and [photo 37][mast37], Yercaud-elango, CC BY 4.0, 24 November 2026). Older photos (September 2017) show it dark. The [Commons "Dwajasthambam" photo][mast] of November 2017, used earlier for a gilded colour, shows a different mast.
 
 ## Weathering recipe
 
@@ -188,6 +188,8 @@ Items 3 and 4 are visible in photos. Items 5 and 6 are my suggestion.
 [m55]: https://commons.wikimedia.org/wiki/File:Brihadishwara_Temple,_Dedicated_to_Shiva,_built_by_Rajaraja_I,_completed_in_1010,_Thanjavur_%2855%29_%2837466109272%29.jpg
 [m9]: https://commons.wikimedia.org/wiki/File:Brihadishwara_Temple,_Dedicated_to_Shiva,_built_by_Rajaraja_I,_completed_in_1010,_Thanjavur_%289%29_%2837238100550%29.jpg
 [mast]: https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_Dwajasthambam.jpg
+[mast25]: https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple-25-thanjavur-india.jpg
+[mast37]: https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple-37-thanjavur-india.jpg
 [mk]: https://commons.wikimedia.org/wiki/File:1010_CE_Brihadishwara_Shiva_Temple,_a_view_of_kalasa_on_tower,_built_by_Rajaraja_I,_Thanjavur_Tamil_Nadu_India.jpg
 [mn2]: https://commons.wikimedia.org/wiki/File:1010_CE_Brihadishwara_Shiva_Temple,_Nandi,_built_by_Rajaraja_I,_Thanjavur_Tamil_Nadu_India_%282%29.jpg
 [mnm]: https://commons.wikimedia.org/wiki/File:1010_CE_Brihadishwara_Shiva_Temple,_Nandi_mandapam,_built_by_Rajaraja_I,_Thanjavur_Tamil_Nadu_India.jpg

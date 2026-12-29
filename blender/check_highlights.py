@@ -22,7 +22,7 @@ FAR = {
     "temple-loans": "inside the gate passage",
     "returned-bronzes": "in the ardhamandapa, west of the great hall stop",
     "tripurantaka-mural": "north side of the passage; walk round",
-    "king-and-guru": "far end of the passage at chamber 10; walk round",
+    "king-and-guru": "on the west side of the passage; walk on north",
     "karanas-unfinished": "north-west corner of the gallery; walk round",
     "maratha-inscription": "on the enclosure wall behind the Ganesha shrine",
     "cloister-builder": "place says south cloister; the stop is in the north cloister",
@@ -77,8 +77,8 @@ def rooms(v):
 
 
 PASSAGE = {  # id -> (level, side)
-    "hidden-murals": ("lower", "south"), "peeling-layers": ("lower", "south"),
-    "tripurantaka-mural": ("lower", "north"), "king-and-guru": ("lower", "north"),
+    "hidden-murals": ("lower", "west"), "peeling-layers": ("lower", "south"),
+    "tripurantaka-mural": ("lower", "north"), "king-and-guru": ("lower", "west"),
     "karanas": ("upper", "south"), "karanas-unfinished": ("upper", "north"),
 }
 

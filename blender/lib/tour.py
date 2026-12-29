@@ -6,7 +6,7 @@ range come from blender/highlight_positions.json. The two are joined by id.
 import json
 
 STOP_IDS = ["outer-gate", "keralantakan", "rajarajan", "nandi", "mandapa", "sanctum", "painted-passage",
-            "karana-gallery", "vimana-exterior", "subrahmanya", "amman", "chandikeshwara", "ganesha",
+            "karana-gallery", "vimana-exterior", "ganesha", "subrahmanya", "chandikeshwara", "amman",
             "varahi", "cloister"]
 
 

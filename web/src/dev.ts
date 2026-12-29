@@ -1,4 +1,4 @@
-import { PerspectiveCamera, Vector3, type WebGLRenderer } from 'three';
+import { PerspectiveCamera, Vector3, type Scene, type WebGLRenderer } from 'three';
 import type { Tour } from './tourData.ts';
 import type { Walker } from './walker.ts';
 
@@ -7,6 +7,9 @@ interface Deps {
   camera: PerspectiveCamera;
   canvas: HTMLCanvasElement;
   renderer: WebGLRenderer;
+  scene: Scene;
+  world: unknown;
+  findPath: unknown;
   environment: { readonly indoor: number; readonly shade: number };
   tour: Tour;
   frames: () => number;
@@ -14,8 +17,10 @@ interface Deps {
 }
 
 /** window.__walk, for automated testing (dev server only). Coordinates are three.js world metres. */
-export function installDevHooks({ walker, camera, canvas, renderer, environment, tour, frames, cutToStop }: Deps) {
+export function installDevHooks({ walker, camera, canvas, renderer, scene, environment, tour, frames, cutToStop, world, findPath }: Deps) {
   const api = {
+    /** For profiling. */
+    gl: { renderer, scene, camera, world, findPath },
     get position() {
       const { x, y, z } = walker.body.feet;
       return { x, y, z };

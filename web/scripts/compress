@@ -1,0 +1,3 @@
+#!/bin/sh
+# Post-build step: shrinks the temple model in place (or: compress IN OUT). Safe to run twice.
+exec node "$(dirname "$0")/compress.mjs" "$@"
